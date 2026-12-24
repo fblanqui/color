@@ -9,7 +9,7 @@ LIBNAME := CoLoR
 
 .PHONY: default config clean clean-dep clean-all clean-doc tags doc install-doc install-dist targz
 
-MAKECOQ := +$(MAKE) -r -f rocq.mk
+MAKECOQ := +$(MAKE) -r -f rocq.mk -k -j$(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)
 
 VFILES := $(shell find . -name \*.v | grep -v .\# | sed -e 's|^./||g')
 
