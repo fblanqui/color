@@ -14,7 +14,6 @@ From CoLoR Require Import RelExtras ListExtras TermsBuilding.
 
 Module TermsPos (Sig : TermsSig.Signature).
 
-  #[warnings="-notation-overridden"]
   Module Export TB := TermsBuilding.TermsBuilding Sig.
 
    (* Pos expresses position in preterm *)

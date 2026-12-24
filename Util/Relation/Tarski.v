@@ -23,7 +23,6 @@ Section tarski.
   Variables (A : Type) (le eq : relation A).
 
   Infix "<=" := le (at level 70).
-  #[warnings="-notation-overridden"]
   Infix "==" := eq (at level 70).
 
   Variable eq_ok : forall x y, x <= y -> y <= x -> x == y.

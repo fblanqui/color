@@ -1277,7 +1277,6 @@ Module TermsEnv (Sig : TermsSig.Signature).
 
   Definition env_eq E1 E2 := envSubset E1 E2 /\ envSubset E2 E1.
 
-  #[warnings="-notation-overridden"]
   Notation "E1 [=] E2" := (env_eq E1 E2) (at level 70).
 
   Lemma env_eq_refl : forall E, E [=] E.

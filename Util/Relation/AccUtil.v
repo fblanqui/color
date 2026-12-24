@@ -250,7 +250,6 @@ Section Fix.
   Abbreviation Fix_F_eq := (Fix_F_eq F).
   Abbreviation Fix := (Fix Rwf F).
 
-  #[warnings="-notation-overridden"]
   Infix "==" := eq (at level 70).
 
   Lemma Fix_F_inv : forall x (r s : Acc R x), Fix_F r == Fix_F s.

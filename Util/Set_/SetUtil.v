@@ -16,6 +16,8 @@ From CoLoR Require Import LogicUtil RelUtil FunUtil ListUtil NatUtil
 (****************************************************************************)
 (** We assume given a type A for elements. *)
 
+Declare Scope set_scope.
+
 Section S.
 
   Context {A : Type}.
@@ -30,20 +32,21 @@ Section S.
 (****************************************************************************)
 (** * Definition of basic predicates and operations on sets *)
 
+  Local Open Scope set_scope.
+
   Definition mem a (P : set) := P a.
 
   Definition subset : relation set := pointwise_relation A impl.
 
-  Infix "[<=]" := subset (at level 70).
+  Infix "[<=]" := subset (at level 70) : set_scope.
 
   Definition equiv : relation set := pointwise_relation A iff.
 
-  #[warnings="-notation-overridden"]
-  Infix "[=]" := equiv (at level 70). (* notation already defined in ListUtil *)
+  Infix "[=]" := equiv (at level 70) : set_scope.
 
   Definition strict_subset P Q := P [<=] Q /\ ~Q [<=] P.
 
-  Infix "[<]" := strict_subset (at level 70).
+  Infix "[<]" := strict_subset (at level 70) : set_scope.
 
   Definition empty : set := fun _ => False.
 
@@ -360,10 +363,11 @@ Arguments set : clear implicits.
 Arguments rem_add [A a P] _ _.
 Arguments add_rem [A] _ [a P] _ _.
 
-Infix "[<=]" := subset (at level 70).
-#[warnings="-notation-overridden"]
-Infix "[=]" := equiv (at level 70).
-Infix "[<]" := strict_subset (at level 70).
+Infix "[<=]" := subset (at level 70) : set_scope.
+Infix "[=]" := equiv (at level 70) : set_scope.
+Infix "[<]" := strict_subset (at level 70) : set_scope.
+
+Open Scope set_scope.
 
 (***********************************************************************)
 (** * Compatibility of [subset] and [equiv] with [inclusion] and [same_rel]. *)

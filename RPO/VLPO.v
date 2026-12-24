@@ -13,9 +13,7 @@ From Stdlib Require Import Relations.
 
 Module LPO (PT : VPrecedenceType).
 
-  #[warnings="-notation-overridden"]
   Module Export P := VPrecedence PT.
-  #[warnings="-notation-overridden"]
   Module Export S := Status PT.
 
   Inductive lt_lpo : relation term :=
@@ -40,7 +38,6 @@ From CoLoR Require Import VRPO_Type.
 Module LPO_Model (PT : VPrecedenceType) <: RPO_Model with Module P := PT.
 
   Module P := PT.
-  #[warnings="-notation-overridden"]
   Module Export LPO := LPO PT.
     
   Definition tau := mytau.

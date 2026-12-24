@@ -15,7 +15,6 @@ From Stdlib Require Import Lia.
 
 Module TermsBuilding (Sig : TermsSig.Signature).
 
-  #[warnings="-notation-overridden"]
   Module Export TAE := TermsActiveEnv.TermsActiveEnv Sig.
 
   Record appCond : Type := {

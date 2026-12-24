@@ -302,7 +302,6 @@ the transitive closure of [id x y U g] *)
 (***********************************************************************)
 (** building a transitive graph using list iteration *)
 
-  #[warnings="-notation-overridden"]
   Import ListUtil.
 
   Definition trans_add_edge' x g y := trans_add_edge x y g.

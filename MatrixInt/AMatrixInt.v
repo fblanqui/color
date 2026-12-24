@@ -44,8 +44,7 @@ Module MatrixInt (MI : TMatrixInt).
   Module Conf <: MatrixMethodConf.
 
     Module Export OSRT := NOrdSemiRingT.
-    #[warnings="-notation-overridden"]
-    Module Export M := Matrix OSRT.
+    Module Export M := NMatrix.
 
     Definition sig := sig.
     Definition dim := dim.
@@ -64,7 +63,6 @@ Module MatrixInt (MI : TMatrixInt).
 
   End Conf.
 
-  #[warnings="-notation-overridden"]
   Module Export MBI := MatrixBasedInt Conf.
 
   (** Monotone algebra instantiated to matrices *)

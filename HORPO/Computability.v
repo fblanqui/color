@@ -16,7 +16,6 @@ From Stdlib Require Import Setoid Morphisms Basics.
 Module Computability (S : TermsSig.Signature) 
                      (Prec : Horpo.Precedence with Module S := S).
 
-  #[warnings="-notation-overridden"]
   Module Export H := Horpo.Horpo S Prec.
 
 Section Computability_def.

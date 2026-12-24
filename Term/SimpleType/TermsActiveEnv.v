@@ -15,7 +15,6 @@ From Stdlib Require Import Arith Lia.
 
 Module TermsActiveEnv (Sig : TermsSig.Signature).
 
-  #[warnings="-notation-overridden"]
   Module Export TE := TermsEnv.TermsEnv Sig.
 
   Definition activeEnv (M: Term) : Env :=

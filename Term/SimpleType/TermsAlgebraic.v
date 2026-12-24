@@ -15,7 +15,6 @@ From Stdlib Require Import Morphisms.
 
 Module TermsAlgebraic (Sig : TermsSig.Signature).
 
-  #[warnings="-notation-overridden"]
   Module Export TE := TermsEta.TermsEta Sig.
 
   Inductive algebraic: Term -> Prop :=

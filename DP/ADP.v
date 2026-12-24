@@ -310,7 +310,6 @@ Arguments dp_elim_vars [Sig] _ _ [l t] _.
 (***********************************************************************)
 (** tactics *)
 
-#[warnings="-notation-overridden"]
 From CoLoR Require Import AVariables.
 
 Ltac chain := no_relative_rules; apply WF_chain;

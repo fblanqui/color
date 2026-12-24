@@ -620,7 +620,6 @@ and satisfies some commutation property. *)
 
   Module Domain (XSet : FSetInterface.S with Module E := XMap.E).
 
-    #[warnings="-notation-overridden"]
     Module Export XSetUtil := FSetUtil.Make XSet.
 
     Import XMap XMapFacts XMapProps XMapOrdProps.

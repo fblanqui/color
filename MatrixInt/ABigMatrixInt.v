@@ -39,8 +39,7 @@ Module MatrixInt (Export MI : TMatrixInt).
   Module Conf <: MatrixMethodConf.
 
     Module Export OSRT := BigNOrdSemiRingT.
-    #[warnings="-notation-overridden"]
-    Module Export M := Matrix OSRT.
+    Module Export M := BigNMatrix.
 
     Definition sig := sig.
     Definition dim := dim.
@@ -64,7 +63,6 @@ Module MatrixInt (Export MI : TMatrixInt).
   (** Monotone algebra instantiated to matrices *)
   Module MonotoneAlgebra <: MonotoneAlgebraType.
 
-    #[warnings="-notation-overridden"]
     Export MBI.
 
     Abbreviation mint := (matrixInt dim).
@@ -302,7 +300,6 @@ Module MatrixInt (Export MI : TMatrixInt).
 
   End MonotoneAlgebra.
 
-  #[warnings="-notation-overridden"]
   Export MonotoneAlgebra.
 
   Module Export MAR := MonotoneAlgebraResults MonotoneAlgebra.

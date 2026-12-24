@@ -9,7 +9,6 @@ violation of variable condition
 
 Set Implicit Arguments.
 
-#[warnings="-notation-overridden"]
 From CoLoR Require Import LogicUtil ATrs AVariables BoolUtil EqUtil ListUtil RelUtil
   NatUtil APosition.
 

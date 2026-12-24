@@ -15,7 +15,6 @@ From Stdlib Require Import Setoid PeanoNat Lia.
 
 Module TermsBeta (Sig : TermsSig.Signature).
 
-  #[warnings="-notation-overridden"]
   Module Export TR := TermsRed.TermsRed Sig.
 
   Definition beta_subst : forall M (Mapp: isApp M)

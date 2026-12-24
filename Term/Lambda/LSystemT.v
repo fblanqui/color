@@ -340,7 +340,6 @@ Module BI_SystemT <: BI_Struct.
 
   Proof. intro b. apply Acc_intro. fo. Qed.
 
-  #[warnings="-notation-overridden"]
   Import SetUtil.
 
   Inductive acc : F -> set nat :=

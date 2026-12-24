@@ -17,7 +17,6 @@ From CoLoR Require SN.
 Module HorpoWf (Sig : TermsSig.Signature)
                (Prec : Horpo.Precedence with Module S := Sig).
 
-  #[warnings="-notation-overridden"]
   Module Export HC := HorpoComp.HorpoComp Sig Prec.
 
   Lemma acc_mul_acc_wfmul_aux : forall (M: Multiset), 

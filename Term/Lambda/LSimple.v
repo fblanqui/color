@@ -345,6 +345,11 @@ Section typing.
   | tr_app : forall E u v V T, tr E u (V ~~> T) -> tr E v V -> tr E (App u v) T
   | tr_lam : forall E x X v V, tr (add x X E) v V -> tr E (Lam x v) (X ~~> V).
 
+  (** Well-typed substitutions. *)
+
+  Definition wt (s : X -> Te) (E F : En) :=
+    forall x T, MapsTo x T E -> tr F (s x) T.
+
   Lemma tr_apps : forall n (us : Tes n) E t T (hn : n <= arity T),
     tr E t T
     -> (forall i (hi : i < n),
@@ -519,7 +524,7 @@ are finite maps from variables to types. *)
 (****************************************************************************)
 (** ** Well-typed substitutions. *)
 
-  Definition wt s E F := forall x T, MapsTo x T E -> F |- s x ~: T.
+  Abbreviation wt := (@wt F X So typ env).
 
   Notation "F |-s s ~: E" := (wt s E F) (at level 70).
 
@@ -527,7 +532,7 @@ are finite maps from variables to types. *)
 
   Proof.
     intros s t st E E' E'E F F' FF' hs x T hx. subst t. eapply tr_le.
-    apply FF'. refl. refl. apply hs. rewrite E'E. hyp.
+    apply FF'. refl. refl. apply hs. env. rewrite E'E. hyp.
   Qed.
 
   Lemma tr_subs : forall E v V, E |- v ~: V ->
@@ -544,19 +549,20 @@ are finite maps from variables to types. *)
     cut (forall E v V, E |- v ~: V ->
       forall s F, F |-s s ~: restrict_dom E (fv v) -> F |- subs s v ~: V).
     intros h E v V ht s F hs. eapply h. apply ht.
-    intros x T. rewrite mapsto_restrict_dom. intros [h1 h2]. apply hs. hyp.
+    intros x T. env. rewrite mapsto_restrict_dom. intros [h1 h2].
+    apply hs. hyp.
     (* end cut *)
     induction 1; simpl; intros s F hs.
     (* var *)
-    apply hs. rewrite mapsto_restrict_dom. set_iff. tauto.
+    apply hs. env. rewrite mapsto_restrict_dom. set_iff. tauto.
     (* fun *)
     apply tr_fun.
     (* app *)
     apply tr_app with V.
-    apply IHtr1. intros x A. rewrite mapsto_restrict_dom. intros [h1 h2].
-    apply hs. rewrite mapsto_restrict_dom. set_iff. tauto.
-    apply IHtr2. intros x A. rewrite mapsto_restrict_dom. intros [h1 h2].
-    apply hs. rewrite mapsto_restrict_dom. set_iff. tauto.
+    apply IHtr1. intros x A. env. rewrite mapsto_restrict_dom. intros [h1 h2].
+    apply hs. env. rewrite mapsto_restrict_dom. set_iff. tauto.
+    apply IHtr2. intros x A. env. rewrite mapsto_restrict_dom. intros [h1 h2].
+    apply hs. env. rewrite mapsto_restrict_dom. set_iff. tauto.
     (* lam *)
     set (x' := var x v s). set (s' := S.update x (Var x') s).
     apply tr_lam. apply IHtr. intros y T.

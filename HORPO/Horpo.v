@@ -29,7 +29,6 @@ End Precedence.
 Module Horpo (S : TermsSig.Signature)
              (Prec : Precedence with Module S := S).
 
-  #[warnings="-notation-overridden"]
   Module Export T := Terms.Terms S.
 
   Module MSetCore := MultisetList.MultisetList TermsEqset_dec.

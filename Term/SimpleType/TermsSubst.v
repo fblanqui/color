@@ -16,7 +16,6 @@ From Stdlib Require Import Arith Lia.
 
 Module TermsSubst (Sig : TermsSig.Signature).
 
-  #[warnings="-notation-overridden"]
   Module Export TC := TermsConv.TermsConv Sig.
 
   Notation "{x/ N }" := (Some N::nil).

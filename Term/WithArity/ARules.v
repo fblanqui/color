@@ -9,7 +9,6 @@ infinite sets of rules
 
 Set Implicit Arguments.
 
-#[warnings="-notation-overridden"]
 From CoLoR Require Import ATrs ListUtil RelUtil ARelation LogicUtil SetUtil.
 
 Section defs.

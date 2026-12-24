@@ -335,7 +335,6 @@ End Make.
 (***********************************************************************)
 (** tactics for Rainbow *)
 
-#[warnings="-notation-overridden"]
 From CoLoR Require Import AVariables.
 
 Ltac as_srs_cond Fs_ok :=
