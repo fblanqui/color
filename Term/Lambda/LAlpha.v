@@ -1165,8 +1165,10 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
   Proof.
     intros s s' ss' t u tu. subst s'.
     inversion tu; inversion H1; subst; clear tu H1.
-    (*SLOW:0.4s*)rewrite H0, H, 2!subs_comp.
-    apply clos_aeq_intro_refl. apply subs_step. hyp.
+    eapply clos_aeq_intro.
+    etransitivity. apply subs_aeq. refl. apply H. apply subs_comp.
+    etransitivity. apply subs_aeq. refl. apply H0. apply subs_comp.
+    apply subs_step. hyp.
   Qed.
 
   (** [clos_aeq o clos_mon] preserves stability by substitution. *)

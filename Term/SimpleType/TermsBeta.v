@@ -602,9 +602,9 @@ Module TermsBeta (Sig : TermsSig.Signature).
     destruct (subst_empty_dec G).
     destruct (env M); destruct (env P); try destruct o;
       try destruct o0; simpl; (autorewrite with terms using simpl); try_solve.
-    (*SLOW:0.7s*)destruct (env M); destruct (env P); try destruct o;
+    (*SLOW:0.4s*)destruct (env M); destruct (env P); try destruct o;
       try destruct o0; simpl; (autorewrite with terms using simpl); 
-      try destruct (subst_ran G); try destruct (subst_dom G);
+      try_solve; try destruct (subst_ran G); try destruct (subst_dom G);
       try destruct e; try destruct o; try destruct o0; try_solve.
     rewrite env_sum_assoc.
     rewrite <- (env_sum_assoc (subst_ran G)).

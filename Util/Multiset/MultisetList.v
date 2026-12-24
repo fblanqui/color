@@ -69,10 +69,12 @@ Section SpecConformation.
   Proof.
      induction M.
      auto.
-     intros; simpl.
-     (*SLOW:3.5s*)destruct (eqA_dec x a); destruct (eqA_dec y a); intros;
-       solve [ absurd (y =A= a); eauto with sets
-             | assert (x / M = y / M); auto ].
+     intros x y xy; simpl.
+     destruct (eqA_dec x a) as [i|i]; destruct (eqA_dec y a) as [j|j].
+     rewrite (IHM x y xy). refl.
+     destruct j. trans x; hyp.
+     destruct i. trans y; hyp.
+     apply IHM. hyp.
   Qed.
 
   Lemma mult_comp : forall l a,
@@ -145,8 +147,7 @@ Section SpecConformation.
     induction M; intros.
     auto.
     simpl; destruct (eqA_dec a0 a).
-    (*SLOW:2.9s*)destruct (eqA_dec x a);
-      solve [absurd (x =A= a); eauto with sets | trivial].
+    destruct (eqA_dec x a). destruct H. trans a; hyp. refl.
     simpl; destruct (eqA_dec x a).
     rewrite (IHM a0 x); trivial.
     apply IHM; trivial.

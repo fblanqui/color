@@ -8134,7 +8134,8 @@ Lemma exists_not_impl: forall l2 a1 l1 n rpo_infos, (exists x,  (In x l2) /\
       exists g : term,
         In g (a1 :: l1) /\ rpo_eval rpo_infos n g x = Some Greater_than)).
 Proof.
-(*SLOW:1.2s*)firstorder.
+intros l2 a1 l1 n rpo_infos [x [x_in_l2 h]]; exists x; intro i.
+apply h; apply i; exact x_in_l2.
 Qed.
 
 Lemma exists_exists_not :  forall l2 a1 l1 n rpo_infos, 
@@ -8145,7 +8146,9 @@ Lemma exists_exists_not :  forall l2 a1 l1 n rpo_infos,
       ~ (exists g : term,
         In g (a1 :: l1) /\ rpo_eval rpo_infos n g x = Some Greater_than)).
 Proof.
-(*SLOW:1.1s*)firstorder.
+intros l2 a1 l1 n rpo_infos [x [x_in_l2 h]]; exists x; split.
+exact x_in_l2.
+intros [g [g_in g_gt]]; destruct (h g) as [i | i]; apply i; assumption.
 Qed.
  
  

@@ -576,8 +576,8 @@ Module SN_rewrite (Export CC : CC_Struct)
     intro l; inversion l; clear l; subst.
     apply left_lex. hyp.
     apply right_lex. destruct H0 as [H0|H0].
-    left. (*SLOW:1.2s*)rewrite <- h, <- h0. hyp.
-    right. (*SLOW:0.6s*)rewrite <- h, <- h0. hyp.
+    left. eapply gt_args_lex_caeq. class. apply e. apply e'. hyp.
+    right. eapply gt_red_caeq. apply e. apply e'. hyp.
   Qed.
 
   Global Instance gt2_mcaeq : Proper (mcaeq ==> mcaeq ==> impl) gt2.
