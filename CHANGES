@@ -14,6 +14,10 @@
 
 - In APolyInt, "x - y" now stands for pminus x y.
 
+- In FinSet, Pf is now a record with primitive projections instead of
+  sig finite: use Pf_val, mk_Pf and f_equal Pf_val instead of proj1_sig,
+  exist and sig_eq.
+
 -----------------------------------------------------------------------------
 25-11-11: RELEASE OPAM 1.8.6 for rocq-prover 9.0
 
