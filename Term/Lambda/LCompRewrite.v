@@ -109,7 +109,10 @@ Module Make (Export RS : RS_Struct).
     intros s s' ss' t u tu. subst s'. inversion tu; subst; clear tu.
     revert u' v' H1 t H u H0 s.
     (* We proceed by induction on [u' ->S v']. *)
-    induction 1; intros a ha b hb s; rewrite ha, hb.
+    induction 1; intros a ha b hb s;
+      (eapply clos_aeq_aeq;
+        [apply subs_aeq; [refl|sym; apply ha]
+        |apply subs_aeq; [refl|sym; apply hb]|]).
     (* m_step *)
     inversion H; subst. rewrite 2!subs_comp.
     apply clos_aeq_intro_refl. apply m_step. apply subs_step. hyp.

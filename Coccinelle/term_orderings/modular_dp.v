@@ -704,7 +704,7 @@ intro s; pattern s; apply term_rec2; clear s.
 intro n; induction n as [ | n]; intros s Size_s t Is t_R_s.
 absurd (1 <= 0); auto with arith; apply Nat.le_trans with (size s); trivial;
 apply size_ge_one.
-induction t_R_s as [t' s' t'_R_s' | f' lt ls lt_R_ls]; subst.
+destruct t_R_s as [t' s' t'_R_s' | f' lt ls lt_R_ls]; subst.
 inversion t'_R_s' as [t3 s3 sigma t3_R_s3]; subst.
 destruct (R1_at_top R1 R1_in_R1 s3 t3 t3_R_s3 sigma Is) as [sigma' [s' [t' [_ [H1 [H2 H3]]]]]].
 exists s'; exists t'; split; trivial.
@@ -821,7 +821,7 @@ intro s; pattern s; apply term_rec2; clear s.
 intro n; induction n as [ | n]; intros s Size_s t Is t_R_s.
 absurd (1 <= 0); auto with arith; apply Nat.le_trans with (size s); trivial;
 apply size_ge_one.
-induction t_R_s as [t' s' t'_R_s' | f' lt ls lt_R_ls]; subst.
+destruct t_R_s as [t' s' t'_R_s' | f' lt ls lt_R_ls]; subst.
 inversion t'_R_s' as [t3 s3 sigma t3_R_s3]; subst.
 assert (It : Interp_dom R1 R2 (apply_subst sigma t3)).
 refine (interp_dom_R2 R1 R2 _ _ _ _ _ _ Is _); trivial.

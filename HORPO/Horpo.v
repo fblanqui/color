@@ -14,6 +14,8 @@ From CoLoR Require Import RelExtras ListExtras RelUtil Terms MultisetOrder
      PairLex MultisetList MultisetTheory AccUtil LogicUtil.
 From Stdlib Require Import Morphisms Basics.
 
+Create HintDb horpo.
+
 Module Type Precedence.
 
   Declare Module S : TermsSig.Signature.

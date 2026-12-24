@@ -227,6 +227,7 @@ symmetry; trivial.
 Qed.
 
 Definition add : A -> t -> t.
+Proof.
 intros e s.
 generalize (mem_bool_ok _ _ eq_bool_ok e s.(support)).
 case (mem_bool eq_bool e s.(support)).
@@ -236,6 +237,7 @@ exact (mk_set (add_prf e nil s.(support) s.(is_a_set) e_not_in_s)).
 Defined.
 
 Lemma already_mem_add : forall e s, mem e s -> add e s = s.
+Proof.
 intros a [l prf]; unfold mem, add; simpl; generalize (mem_bool_ok _ _ EDS1.eq_bool_ok a l).
 case (mem_bool EDS1.eq_bool a l).
 intros; reflexivity.
@@ -244,6 +246,7 @@ Qed.
 
 Lemma not_already_mem_add :
   forall e s, ~ mem e s -> e :: support s = support (add e s).
+Proof.
 intros a [l prf]; unfold mem, add; simpl; generalize (mem_bool_ok _ _ EDS1.eq_bool_ok a l).
 case (mem_bool EDS1.eq_bool a l).
 intros a_in_l a_not_in_l; apply False_rect; apply a_not_in_l; assumption.
@@ -483,6 +486,7 @@ Function remove_not_common (acc l1 l2 : list A) {struct l2} : list A :=
 
 Lemma length_remove_not_common : 
    forall l1 l2 acc, length (remove_not_common acc l1 l2) = length acc + length (remove_not_common nil l1 l2).
+Proof.
 fix length_remove_not_common 2.
 intros l1 l2 acc; case l2; clear l2; simpl.
 rewrite <- plus_n_O; reflexivity.

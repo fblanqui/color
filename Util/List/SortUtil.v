@@ -117,6 +117,41 @@ Section multiplicity.
 End multiplicity.
 
 (***********************************************************************)
+(** existence of a sorted permutation (by insertion) *)
+
+Section insertion_sort.
+
+  Variables (B : Type) (B_eq_dec : forall x y : B, {x=y}+{x<>y})
+    (R : relation B) (R_total : forall x y, {R x y}+{R y x}).
+
+  Lemma insert_sorted x : forall l, sort R l -> {m : list B |
+    sort R m & (forall a, R a x -> lelistA R a l -> lelistA R a m)
+      /\ permutation B_eq_dec (x :: l) m}.
+
+  Proof.
+    induction l as [|y l IHl]; intro hl.
+    exists (x :: nil). auto. split. auto. intro a. refl.
+    destruct (R_total x y) as [xy|yx].
+    exists (x :: y :: l). auto. split. auto. intro a. refl.
+    destruct IHl as [m hm [h p]]. inversion hl; hyp.
+    exists (y :: m). apply cons_sort. hyp. apply h. hyp. inversion hl; hyp.
+    split. intros a _ i. inversion i; subst. apply cons_leA. hyp.
+    intro a. gen (p a). simpl. lia.
+  Qed.
+
+  Lemma insertion_sort : forall l,
+    {m : list B | sort R m & permutation B_eq_dec l m}.
+
+  Proof.
+    induction l as [|x l [m hm p]].
+    exists nil. apply nil_sort. intro a. refl.
+    destruct (insert_sorted x hm) as [n hn [_ q]]. exists n. hyp.
+    intro a. gen (p a). gen (q a). simpl. lia.
+  Qed.
+
+End insertion_sort.
+
+(***********************************************************************)
 (** Sorted *)
 
 From Stdlib Require Import Morphisms.

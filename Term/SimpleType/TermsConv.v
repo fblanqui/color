@@ -690,7 +690,7 @@ Module TermsConv (Sig : TermsSig.Signature).
     constructor 4; trivial.
   Qed.
 
-  Lemma conv_term_lower : forall M k (M0: env M |= k :!),
+  Lemma conv_term_lower : forall M k (M0: env M |=! k),
     conv_term (term M) (prelower_aux (term M) k)
     (lowerEnvSubst k (length (env M))).
 
@@ -1519,7 +1519,7 @@ Module TermsConv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma terms_lower_conv :
-    forall M (Menv: env M |= 0 :!), terms_conv M (lower M Menv).
+    forall M (Menv: env M |=! 0), terms_conv M (lower M Menv).
 
   Proof.
     intros M Menv.
@@ -1846,7 +1846,7 @@ Module TermsConv (Sig : TermsSig.Signature).
 
   Lemma envSubst_extend : forall i Q E,
     (forall j, ~envSub Q i j) -> exists Q',
-      Q' |=> Q /\ exists j, envSub Q' i j /\ E |= j :! /\ 
+      Q' |=> Q /\ exists j, envSub Q' i j /\ E |=! j /\ 
 	(forall k l, envSub Q' k l -> (k <> i \/ l <> j) -> envSub Q k l).
 
   Proof.
@@ -1906,7 +1906,7 @@ Module TermsConv (Sig : TermsSig.Signature).
       E |= y := B -> A = B) ->
     exists Q', Q' |=> Q /\ exists M', 
       M ~(Q') M' /\ env M' [<->] E /\ envMinimal M' /\
-      (forall x y, envSub Q' x y -> envSub Q x y \/ E |= y :!).
+      (forall x y, envSub Q' x y -> envSub Q x y \/ E |=! y).
 
   Proof.
     destruct M as [E Pt T M]; induction M; intros.

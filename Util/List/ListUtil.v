@@ -261,7 +261,11 @@ Proof. intros x y z xy yz. apply strict_incl_tran with y; hyp. Qed.
 
 Definition lequiv {A} (l1 l2 : list A) := l1 ⊆ l2 /\ l2 ⊆ l1.
 
-Infix "[=]" := lequiv (at level 70).
+Declare Scope lequiv_scope.
+
+Infix "[=]" := lequiv (at level 70) : lequiv_scope.
+
+Open Scope lequiv_scope.
 
 Global Instance lequiv_rel A : Equivalence (@lequiv A).
 

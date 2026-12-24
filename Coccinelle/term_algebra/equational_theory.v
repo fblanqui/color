@@ -42,7 +42,6 @@ Module Make (T1 : term_spec.Term)  <: EqTh with Module T:=T1.
     R t1 t2 -> axiom R (apply_subst sigma t1) (apply_subst sigma t2).
 
 (** *** One step at any position. *)
-  #[warnings="-register-all"]
   Inductive one_step (R : relation term) : term -> term -> Prop :=
   | at_top : forall t1 t2, axiom R t1 t2 -> one_step R t1 t2
   | in_context : forall f l1 l2, one_step_list (one_step R) l1 l2 -> one_step R (Term f l1) (Term f l2).
@@ -1093,6 +1092,7 @@ Qed.
     end.
 
   Lemma maxll_is_max : forall (A : Type) ll l, In l ll -> forall n a, In (n,a) l -> n <= maxll A ll.
+    Proof.
     fix maxll_is_max 2.
     intros A ll; case ll; clear ll.
     intros; contradiction.
@@ -1119,6 +1119,7 @@ Qed.
     Variable Hinject2 : forall n, inject_inv (inject n) = n.
 
     Lemma Acc_var : forall x, Acc (one_step R) (Var x).
+      Proof.
       intro x; apply Acc_intro; 
         intros s H; inversion H as [t1 t2 H' | f' l1 l2 H']; subst.
       inversion H' as [t1 t2 sigma H'' H3 H''']; subst; destruct t2 as [x2 | f2 l2].

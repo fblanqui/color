@@ -71,15 +71,5 @@ Module VPrecedence (P : VPrecedenceType).
 
   End Term_dec.
 
-  (***********************************************************************)
-  (** precedence *)
-
-  Definition ltF := ltA Sig leF.
-  Definition eqF := eqA Sig leF.
-
-  Infix "=F=" := eqF (at level 50).
-  Infix "<F" := ltF (at level 50).
-  Infix "<=F" := leF (at level 50).
-
 End VPrecedence.
 

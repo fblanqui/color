@@ -109,6 +109,7 @@ Definition o t1 t2 := o_bool t1 t2 = true.
 
 (** Decidability. *)
 Lemma o_bool_ok : forall t1 t2, match o_bool t1 t2 with true => o t1 t2 | false => ~o t1 t2 end.
+Proof.
 intros t1 t2; unfold o; case (o_bool t1 t2).
 reflexivity.
 discriminate.

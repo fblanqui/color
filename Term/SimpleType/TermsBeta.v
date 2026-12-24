@@ -61,7 +61,7 @@ Module TermsBeta (Sig : TermsSig.Signature).
   Qed.
 
   Lemma beta_lowering : forall M (Mapp: isApp M) (MLabs: isAbs (appBodyL Mapp)),
-    env (subst (beta_subst M Mapp MLabs)) |= 0 :! .
+    env (subst (beta_subst M Mapp MLabs)) |=! 0.
 
   Proof. intros. rewrite beta_env. right; trivial. Qed.
 
@@ -344,7 +344,7 @@ Module TermsBeta (Sig : TermsSig.Signature).
   Qed.
 
   Lemma subst_at0 : forall M G (MG: correct_subst M (None :: lift_subst G 1)),
-    env M |= 0 :! -> env (subst MG) |= 0 :! .
+    env M |=! 0 -> env (subst MG) |=! 0.
 
   Proof.
     intros.
@@ -378,7 +378,7 @@ Module TermsBeta (Sig : TermsSig.Signature).
     inversion Gj; trivial.
   Qed.
 
-  Lemma correct_subst_lift : forall M N G (M0: env M |= 0 :!),
+  Lemma correct_subst_lift : forall M N G (M0: env M |=! 0),
     correct_subst N G -> N = lower M M0 ->
     correct_subst M (None :: lift_subst G 1).
 
@@ -420,7 +420,7 @@ Module TermsBeta (Sig : TermsSig.Signature).
     rewrite finalSeg_cons in ranNG; trivial.
   Qed.
 
-  Lemma lower_subst_aux : forall M G i, env M |= i :! ->
+  Lemma lower_subst_aux : forall M G i, env M |=! i ->
     presubst_aux (prelower_aux (term M) i) i (copy i None ++ G) = 
     prelower_aux (presubst_aux (term M) i
       (copy i None ++ None :: lift_subst G 1)) i.
@@ -469,9 +469,9 @@ Module TermsBeta (Sig : TermsSig.Signature).
     rewrite IHM2; trivial.
   Qed.
 
-  Lemma lower_subst : forall M N G (M0: env M |= 0 :!) (MG: correct_subst N G)
+  Lemma lower_subst : forall M N G (M0: env M |=! 0) (MG: correct_subst N G)
     (MG': correct_subst M (None :: lift_subst G 1))
-    (MG'0: env (subst MG') |= 0 :! := (subst_at0 G MG' M0)),
+    (MG'0: env (subst MG') |=! 0 := (subst_at0 G MG' M0)),
     N = lower M M0 -> subst MG = lower (subst MG') MG'0.
 
   Proof.
@@ -495,7 +495,7 @@ Module TermsBeta (Sig : TermsSig.Signature).
     apply (lower_subst_aux M G M0).
   Qed.
 
-  Lemma lower_eq : forall M N (M0: env M |= 0 :!) (N0: env N |= 0 :!), M = N ->
+  Lemma lower_eq : forall M N (M0: env M |=! 0) (N0: env N |=! 0), M = N ->
     lower M M0 = lower N N0.
 
   Proof.
@@ -600,11 +600,11 @@ Module TermsBeta (Sig : TermsSig.Signature).
       tail (env M) [-] subst_dom G [+] subst_ran G [+] 
       (tail (env P) [-] subst_dom G [+] subst_ran G)).
     destruct (subst_empty_dec G).
-    (*SLOW*)destruct (env M); destruct (env P); try destruct o;
+    destruct (env M); destruct (env P); try destruct o;
       try destruct o0; simpl; (autorewrite with terms using simpl); try_solve.
-    (*VERY SLOW*)destruct (env M); destruct (env P); try destruct o;
+    (*SLOW:0.4s*)destruct (env M); destruct (env P); try destruct o;
       try destruct o0; simpl; (autorewrite with terms using simpl); 
-      try destruct (subst_ran G); try destruct (subst_dom G);
+      try_solve; try destruct (subst_ran G); try destruct (subst_dom G);
       try destruct e; try destruct o; try destruct o0; try_solve.
     rewrite env_sum_assoc.
     rewrite <- (env_sum_assoc (subst_ran G)).

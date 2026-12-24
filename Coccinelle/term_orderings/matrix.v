@@ -5,6 +5,7 @@ From CoLoR Require Import interp.
 Lemma exist_pi:  forall (A:Type) (P: A -> Prop), (forall a (H1 H2:P a), H1=H2) ->
   forall a H1 H2,
     exist P a H1 = exist P a H2.
+  Proof.
   intros.
   rewrite (H a H1 H2).
   reflexivity.
@@ -17,6 +18,7 @@ Qed.
 
 
 Lemma nat_dec : forall n m:nat, n=m \/ n<>m.
+Proof.
 intros; destruct (eq_nat_dec n m); [left|right]; auto.
 Qed.
 
@@ -1785,6 +1787,7 @@ Module Make(R:TRing).
      of A*)
 
   Definition vector : nat -> Type.
+  Proof.
   apply (vector A).
   Defined.
 
@@ -3649,6 +3652,7 @@ Module Make_Ordered(R:Ordered_Ring).
                                                                   (y_2_3,
                                                                     (y_3_2,y_3_3)))))))))
                                                     .
+    Proof.
     intros;
       refine (conj _ 
             (conj (conj _ (conj _ _)) 
@@ -3704,6 +3708,7 @@ Module Make_Ordered(R:Ordered_Ring).
                                                                   (y_2_3,
                                                                     (y_3_2,y_3_3)))))))))
                                                     .
+    Proof.
     intros;
       refine (conj _ 
             (conj (conj _ (conj _ _)) 
@@ -4048,6 +4053,7 @@ Module Make_Ordered(R:Ordered_Ring).
                                                                                         (y_3_4,
                                                                                           (y_4_3,y_4_4)))))
                                                                                 ))))))) .
+    Proof.
     intros x_0_0 x_0_1 x_0_2 x_0_3 x_0_4 x_1_0 x_1_1 x_1_2 x_1_3 x_1_4 x_2_0 x_2_1 x_2_2.
     intros x_2_3 x_2_4 x_3_0 x_3_1 x_3_2 x_3_3 x_3_4 x_4_0 x_4_1 x_4_2 x_4_3 x_4_4 y_0_0.
     intros y_0_1 y_0_2 y_0_3 y_0_4 y_1_0 y_1_1 y_1_2 y_1_3 y_1_4 y_2_0 y_2_1 y_2_2 y_2_3.
@@ -4259,6 +4265,7 @@ Module Make_Ordered(R:Ordered_Ring).
                                                                      (y_3_4,
                                                                        (y_4_3,y_4_4)))))
                                                              ))))))) .
+     Proof.
      intros x_0_0 x_0_1 x_0_2 x_0_3 x_0_4 x_1_0 x_1_1 x_1_2 x_1_3 x_1_4 x_2_0 x_2_1 x_2_2.
      intros x_2_3 x_2_4 x_3_0 x_3_1 x_3_2 x_3_3 x_3_4 x_4_0 x_4_1 x_4_2 x_4_3 x_4_4 y_0_0.
      intros y_0_1 y_0_2 y_0_3 y_0_4 y_1_0 y_1_1 y_1_2 y_1_3 y_1_4 y_2_0 y_2_1 y_2_2 y_2_3.
@@ -4316,6 +4323,7 @@ Proof.
 Defined.
 
 Definition lt_wf : well_founded (Zwf.Zwf 0). 
+Proof.
 simpl. apply Zwf.Zwf_well_founded. 
 Qed.
 End ZRing.

@@ -116,8 +116,6 @@ Module TermsManip (Sig : TermsSig.Signature).
 
   Proof. intro M; term_inv M; congruence. Qed.
 
-  Create Rewrite HintDb terms.
-
   Global Hint Rewrite absBody_term absBody_env abs_type
     using solve [auto with terms] : terms.
 

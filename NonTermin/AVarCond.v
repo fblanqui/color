@@ -16,7 +16,7 @@ Section S.
 
   Variable Sig : Signature.
 
-  Notation rules := (rules Sig).
+  Abbreviation rules := (rules Sig).
 
   Lemma var_cond_mod : forall E R : rules,
     ~rules_preserve_vars R -> EIS (red_mod E R).

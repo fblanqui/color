@@ -33,7 +33,7 @@ Definition mat_unbound (M : matrix dim dim) i j :=
       end
   end.
 
-Notation "z [[ x , y ]]" := (@mat_unbound z x y) (at level 30).
+Notation "z [[ x , y ]]" := (@mat_unbound z x y) (at level 1).
 
 Definition GoM M x y := M[[x,y]] = true.
 
@@ -349,7 +349,7 @@ End GoM_SCC.
 
 End GoM.
 
-Notation "z [[ x , y ]] " := (@mat_unbound _ z x y) (at level 30).
+Notation "z [[ x , y ]] " := (@mat_unbound _ z x y) (at level 1).
 
 (***********************************************************************)
 (** Adjacency matrix of a relation. *)

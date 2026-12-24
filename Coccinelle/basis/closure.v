@@ -459,6 +459,7 @@ End Compose.
 Definition rest A P R := fun (a b : A) => R a b /\ P a /\ P b.
 
 Lemma rest_union : forall A P (R1 R2 : relation A) a b, rest P (union _ R1 R2) a b <-> union _ (rest P R1) (rest P R2) a b.
+Proof.
 intros A P R1 R2 a b; split.
 intros [[H1 | H2] [Pa Pb]]; [left | right]; repeat split; assumption.
 intros [[H1 [Pa Pb]] | [H2 [Pa Pb]]]; repeat split; trivial.

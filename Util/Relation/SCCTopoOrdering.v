@@ -10,7 +10,7 @@ We represent the quotient of the Domain by SCC with a function to nat.
 
 Set Implicit Arguments.
 
-From Stdlib Require Import Permutation Multiset Heap PermutSetoid.
+From Stdlib Require Import Permutation Multiset PermutSetoid.
 From CoLoR Require Import AdjMat RelUtil ListExtras LogicUtil VecUtil NatUtil
      RelSub Path SortUtil ListNodup OptUtil BoundNat SCC SCC_dec Total.
 
@@ -277,7 +277,8 @@ isolated points are also considered as SCC *)
     eapply multiplicity_nodup. intros. unfold permutation in *.
     unfold meq in *. rewrite <- p, multiplicity_L. refl.
 
-    apply treesort. ded (HF (nats_decr_lt dim)). destruct H; intuition auto with *.
+    apply insertion_sort. ded (HF (nats_decr_lt dim)).
+    destruct H; intuition auto with *.
     intros. unfold total in H4. destruct x as [x xdim]. destruct y as [y ydim].
     assert (trichotomy (fun x y => F (nats_decr_lt dim) x y = true) x y).
     apply H4; rewrite <- In_nats_decr_lt; auto.
@@ -288,10 +289,6 @@ isolated points are also considered as SCC *)
             +{~F (nats_decr_lt dim) x y = true}).
     destruct (F (nats_decr_lt dim) x y); auto.
     destruct H5. left; auto. right; auto. right; auto. right; tauto.
-
-    apply rc_trans. intros x y z xy yz. unfold RTb in *.
-    ded (HF (nats_decr_lt dim)).
-    destruct H. intuition. unfold transitive in *. eapply H0; eauto.
   Qed.
 
 End SCC_quotient.

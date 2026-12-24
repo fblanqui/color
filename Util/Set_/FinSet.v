@@ -263,17 +263,17 @@ list of elements. *)
 (****************************************************************************)
 (** * Type of finite sets. *)
 
-  Definition Pf := sig finite.
+  (** We use primitive projections so that the composition of the
+  coercions [Pf_prf] and [mk_Pf] below is convertible to the identity. *)
 
-  Definition mk_Pf P (P_fin : finite P) : Pf := exist P_fin.
+  #[projections(primitive)]
+  Record Pf := mk_Pf_ { Pf_val : set; Pf_prf : finite Pf_val }.
+
+  Definition mk_Pf P (P_fin : finite P) : Pf := mk_Pf_ P_fin.
 
   Coercion mk_Pf : finite >-> Pf.
 
-  Definition Pf_val (P : Pf) : set := proj1_sig P.
-
   Coercion Pf_val : Pf >-> SetUtil.set.
-
-  Definition Pf_prf (P : Pf) : finite (Pf_val P) := proj2_sig P.
 
   Coercion Pf_prf : Pf >-> finite.
 
@@ -300,15 +300,11 @@ list of elements. *)
 
   Global Instance Pf_val_equiv : Proper (Pf_equiv ==> equiv) Pf_val.
 
-  Proof. fo. Qed.
+  Proof. intros P Q e. exact e. Qed.
 
   Lemma Pf_equiv_of {P Q : Pf} : P [=] Q -> P =f= Q.
 
   Proof. unfold Pf_equiv. auto. Qed.
-
-  (*FIXME?Coq warning:
-  witness does not respect the uniform inheritance condition*)
-  Coercion Pf_equiv_of : equiv >-> Pf_equiv.
 
   Lemma Pf_equiv_of_gen (P Q : Pf) P_val Q_val :
     P [=] P_val -> Q [=] Q_val -> P_val [=] Q_val -> P =f= Q.
@@ -468,7 +464,8 @@ list of elements. *)
 
   Proof.
     unfold card.
-    case_eq (mk_Pf h); intros P P_fin e; apply sig_eq in e; simpl in e; subst.
+    case_eq (mk_Pf h); intros P P_fin e; apply (f_equal Pf_val) in e;
+      simpl in e; subst.
     destruct (cdd (card_uniq P_fin)) as [n [f [f_inj f_surj]]].
     destruct n. lia.
     set (g := fun i : N (S n) =>
@@ -519,7 +516,7 @@ list of elements. *)
     assert (a : A). destruct l. cong. exact a.
     apply Nat.le_antisymm. apply card_of_list_le_length_gen.
     unfold card. case_eq (mk_Pf h); intros P P_fin e.
-    apply sig_eq in e; simpl in e; subst.
+    apply (f_equal Pf_val) in e; simpl in e; subst.
     destruct (cdd (card_uniq P_fin)) as [n [f [f_inj f_surj]]].
     apply N_inj_le with (f := fun x : N (length l) =>
       inverse f_surj (elt (P:=of_list l) (nth_In a x))).

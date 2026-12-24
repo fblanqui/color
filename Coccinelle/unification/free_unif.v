@@ -630,6 +630,7 @@ Lemma solved_var :
        ~ (VSet.mem x (set_of_variables_in_unsolved_part l)) /\
         ~ (VSet.mem x (set_of_variables_in_range_of_subst sigma))
   end).
+Proof.
 intros sigma l x; unfold is_a_solved_var; unfold VSet.mem; unfold DecVar.eq_A.
 simpl solved_part; simpl unsolved_part.
 destruct (find X.eq_bool x sigma) as [x_val | ]; split.
@@ -1999,6 +2000,7 @@ discriminate.
 Defined.
 
 Definition decomposition_step_e : exc_pb_ok -> exc_pb_ok.
+Proof.
 intros [ [ pb | pb | ]  Inv_pb ].
 exact (OK (decomposition_step pb) (inv_solved_part_e _ (or_introl _ Inv_pb))).
 exact (OK (Not_appliable _ pb) Inv_pb).

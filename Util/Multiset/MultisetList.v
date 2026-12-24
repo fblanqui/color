@@ -38,10 +38,10 @@ End Operations.
 
   Infix "=mul=" := meq (at level 70) : msets_scope.
   Notation "X <>mul Y" := (~meq X Y) (at level 50) : msets_scope.
-  Notation "{{ x }}" := (singleton x) (at level 5) : msets_scope.
+  Notation "{{ x }}" := (singleton x) (at level 0) : msets_scope.
   Infix "+" := union : msets_scope.
   Infix "-" := diff : msets_scope.
-  Infix "#" := intersection (at level 50, left associativity) : msets_scope.
+  Infix "∩" := intersection (at level 50, left associativity) : msets_scope.
   Infix "/" := mult : msets_scope.
 
   Delimit Scope msets_scope with msets.
@@ -69,10 +69,12 @@ Section SpecConformation.
   Proof.
      induction M.
      auto.
-     intros; simpl.
-     destruct (eqA_dec x a); destruct (eqA_dec y a); intros;
-       solve [ absurd (y =A= a); eauto with sets
-             | assert (x / M = y / M); auto ].
+     intros x y xy; simpl.
+     destruct (eqA_dec x a) as [i|i]; destruct (eqA_dec y a) as [j|j].
+     rewrite (IHM x y xy). refl.
+     destruct j. trans x; hyp.
+     destruct i. trans y; hyp.
+     apply IHM. hyp.
   Qed.
 
   Lemma mult_comp : forall l a,
@@ -145,8 +147,7 @@ Section SpecConformation.
     induction M; intros.
     auto.
     simpl; destruct (eqA_dec a0 a).
-    destruct (eqA_dec x a);
-      solve [absurd (x =A= a); eauto with sets | trivial].
+    destruct (eqA_dec x a). destruct H. trans a; hyp. refl.
     simpl; destruct (eqA_dec x a).
     rewrite (IHM a0 x); trivial.
     apply IHM; trivial.

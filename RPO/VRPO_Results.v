@@ -24,7 +24,6 @@ Module RPO_Results (Export RPO : RPO_Model).
 
   Proof. intros x t H. lt_inversion H; try inversion t_is. Qed.
 
-  #[warnings="-register-all"]
   Inductive in_term_vars : variable -> term -> Prop :=
     | is_var : forall x, in_term_vars x (Var x)
     | is_in_list : forall x f ss,
@@ -521,7 +520,7 @@ Module RPO_Results (Export RPO : RPO_Model).
     intros. unfold term_eq in H. destruct (term_eq_dec t u). hyp. discr.
   Qed.
 
-  Notation term_eq_dec := (@term_eq_dec Sig).
+  Abbreviation term_eq_dec := (@term_eq_dec Sig).
 
   Definition ge p q := lt q p \/ p = q.
 

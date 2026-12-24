@@ -71,7 +71,7 @@ they define the same relation. See below for more details. *)
     destruct h as [sx [hx hy]].
     destruct (Equiv_find_Some gg' hx) as [sx' [h1 h2]].
     exists sx'. rewrite <- yy'. rewrite <- h2 at 2. split_all.
-    (*SLOW:rewrite <- xx'.*) rewrite <- h1. apply find_o. hyp.
+    rewrite <- h1. apply find_o. hyp.
   Qed.
 
   (*COQ: can be removed? Coq stuck in In_preds_rel *)
@@ -164,7 +164,7 @@ they define the same relation. See below for more details. *)
 
   Proof.
     intros x x' xx' s s' ss' a a' aa' b b' bb'. unfold succ_list.
-    (*SLOW*)rewrite xx', ss', aa', bb'. refl.
+    rewrite xx', ss', aa', bb'. refl.
   Qed.
 
   Lemma succ_list_nil : forall x, succ_list x nil == empty_rel.
@@ -264,7 +264,7 @@ same relation *)
 
   Proof.
     intros g g' gg' x x' xx' y y' yy' [s [s1 s2]]. apply gg'. exists s.
-    (*SLOW:rewrite <- xx', <- yy'. tauto.*) split.
+    split.
     rewrite <- s1. apply find_o. hyp. rewrite <- yy'. hyp.
   Qed.
 
@@ -273,7 +273,7 @@ same relation *)
 
   Proof.
     intros g g' gg' x x' xx' y y' yy' [s [s1 s2]]. apply gg'. exists s.
-    (*SLOW:rewrite <- xx', <- yy'. tauto.*) split.
+    split.
     rewrite <- s1. apply find_o. hyp. rewrite <- yy'. hyp.
   Qed.
 
@@ -340,7 +340,7 @@ same relation *)
   Proof.
     intros x x' xx' g g' gg'. rewrite gle_antisym in gg'.
     destruct gg' as [gg' g'g]. rewrite Subset_antisym. split.
-    rewrite xx', gg'. refl. (*SLOW:rewrite xx', g'g. refl.*)
+    rewrite xx', gg'. refl.
     apply succs_gle; hyp.
   Qed.
 
@@ -408,7 +408,7 @@ successors of g' *)
     (* s not empty *)
     unfold Add. intro z. rewrite add_o. case_eq (eq_dec y z); intros.
     (* y = z *)
-    unfold succs. (*SLOW*)rewrite e0. case_eq (find z g'); intros. refl.
+    unfold succs. rewrite e0. case_eq (find z g'); intros. refl.
     rewrite geq_succs in e. ded (e y). rewrite succs_add_id in H2.
     rewrite e0 in H2. unfold succs in H2. rewrite H1 in H2.
     rewrite <- is_empty_eq in H2. rewrite H in H2. discr.
@@ -531,7 +531,7 @@ successors of g' *)
   Proof.
     intros x y g. pattern g; apply map_induction_bis; clear g.
     (* Equal *)
-    intros m m' mm' h. (*SLOW*)rewrite <- mm'. hyp.
+    intros m m' mm' h. rewrite <- mm'. hyp.
     (* empty *)
     rewrite preds_empty. split. intro h. revert h. set_iff. tauto.
     intros [s [s1 s2]]. rewrite empty_o in s1. discr.
@@ -543,7 +543,7 @@ successors of g' *)
     (* -> *)
     intros [h'|h']. exists s. rewrite add_eq_o. rewrite mem_iff. intuition. hyp.
     destruct h' as [t [t1 t2]]. exists t. rewrite add_o. destruct (eq_dec z x).
-    (*SLOW*)rewrite not_find_in_iff, e in n. rewrite n in t1. discr. tauto.
+    rewrite not_find_in_iff, e in n. rewrite n in t1. discr. tauto.
     (* <- *)
     intros [t [t1 t2]]. rewrite add_o in t1. destruct (eq_dec z x). auto.
     right. exists t. tauto.
@@ -551,7 +551,7 @@ successors of g' *)
     rewrite h. split.
     (* -> *)
     intros [t [t1 t2]]. exists t. rewrite add_o. destruct (eq_dec z x).
-    (*SLOW*)rewrite not_find_in_iff, e in n. rewrite n in t1. discr. tauto.
+    rewrite not_find_in_iff, e in n. rewrite n in t1. discr. tauto.
     (* <- *)
     intros [t [t1 t2]]. rewrite add_o in t1. destruct (eq_dec z x).
     inversion t1. subst t. rewrite XSetFacts.mem_iff in t2. rewrite H in t2.
@@ -598,8 +598,8 @@ successors of g' *)
   Proof.
     intros x x' xx' y y' yy' g g' gg'. rewrite gle_antisym.
     rewrite gle_antisym in gg'. destruct gg' as [gg' g'g]. split.
-    (*SLOW:rewrite xx', yy', gg'. refl.*) apply add_edge_gle; hyp.
-    (*SLOW:rewrite <- xx', <- yy', g'g. refl.*) apply add_edge_gle; hyp.
+    apply add_edge_gle; hyp.
+    apply add_edge_gle; hyp.
   Qed.
 
   Lemma rel_add_edge : forall x y g, add_edge x y g == g U id x y.

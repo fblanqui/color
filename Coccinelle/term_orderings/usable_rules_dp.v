@@ -327,6 +327,7 @@ Qed.
 
 Definition R_red := compute_red Rlist.
 Definition FB : forall t s, In s (R_red t) <-> one_step R s t.
+Proof.
 apply compute_red_is_correct.
 intros l r H; apply R_reg; rewrite Rlist_ok; assumption.
 assumption.

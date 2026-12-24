@@ -223,7 +223,6 @@ Section S.
 
     Infix "+" := pplus : poly_scope.
     Notation "- y" := (popp y) : poly_scope.
-    Notation "x - y" := (x + (- y))%poly : poly_scope.
     Notation "'0'" := (pconst _ 0) : poly_scope.
     Notation "'1'" := (pconst _ 1) : poly_scope.
 

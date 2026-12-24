@@ -404,7 +404,7 @@ Module Make (Export L : L_Struct).
   Proof.
     apply set_induction_bis.
     (* Equal *)
-    intros xs xs' xsxs'. (*SLOW*)rewrite xsxs'. auto.
+    intros xs xs' xsxs'. rewrite xsxs'. auto.
     (* empty *)
     mem. rewrite fvcod_empty. intro; set_iff; tauto.
     (* add *)
@@ -741,7 +741,7 @@ Module Make (Export L : L_Struct).
               (union (add x' (union (fv u') (bv u')))
                      (add y' (union (fv v') (bv v')))))))).
     gen (var_notin_ok xs). set (z' := var_notin xs).
-    unfold xs. (*SLOW*)set_iff. intro hz'. split_hyps.
+    unfold xs. set_iff. intro hz'. split_hyps.
 
     apply aeq_gp_lam with (z:=z'). ens. set_iff. split_all.
     unfold Def.transpose. do 2 rewrite action_comp.
@@ -794,7 +794,7 @@ Module Make (Export L : L_Struct).
     eq_dec a x; congruence. eq_dec x0 z'. congruence. eq_dec x a.
     eq_dec x0 b; congruence. eq_dec x b. eq_dec x0 a; congruence.
     eq_dec x0 x; congruence.
-  (*SLOW*)Qed.
+  Qed.
 
   (** [aeq_gp] is transitive. *)
 
@@ -810,7 +810,7 @@ Module Make (Export L : L_Struct).
                             (add y (union (fv v) (bv v))))
                             (add z (union (fv w) (bv w)))).
     gen (var_notin_ok xs). set (c := var_notin xs).
-    unfold xs. revert H1 H2. (*SLOW*)set_iff. split_all.
+    unfold xs. revert H1 H2. set_iff. split_all.
     apply aeq_gp_lam with (z:=c). ens. set_iff. split_all.
     apply hu with (y := transpose c y v).
     unfold Def.transpose. rewrite size_action. refl.

@@ -107,7 +107,7 @@ Module Make (XSet : FSetInterface.S)
     intros x s g g0. pattern g, (fold (add_pred x s) g g0).
     apply fold_rec_weak; clear g.
     (* Equal *)
-    intros m n g mn h. apply Equal_geq in mn. (*SLOW:rewrite <- mn. hyp.*)
+    intros m n g mn h. apply Equal_geq in mn.
     rewrite h. apply union_same. apply pred_geq; (refl||hyp). refl.
     (* empty *)
     rewrite pred_empty, R.union_empty_l. refl.
@@ -131,7 +131,7 @@ Module Make (XSet : FSetInterface.S)
     rewrite rel_eq; intros a b. unfold pred.
     rewrite not_find_in_iff in n. split_all.
     unfold rel. rewrite add_o. destruct (eq_dec z a). 2: hyp.
-    (*SLOW*)rewrite e in n. destruct H0 as [u [u1 u2]]. rewrite n in u1. discr.
+    rewrite e in n. destruct H0 as [u [u1 u2]]. rewrite n in u1. discr.
     unfold rel in H0. rewrite add_o in H0. destruct (eq_dec z a). 2: hyp.
     destruct H0 as [u [u1 u2]]. inversion u1. subst t. contr.
   Qed.
@@ -174,9 +174,9 @@ the transitive closure of [id x y U g] *)
 
   Proof.
     intros x x' xx' y y' yy' g g' gg'. unfold geq, trans_add_edge.
-    (*SLOW*)rewrite xx', yy', gg'. destruct (XSet.mem y' (succs x' g')).
+    rewrite xx', yy', gg'. destruct (XSet.mem y' (succs x' g')).
     hyp. repeat rewrite rel_map_fold_add_pred, rel_set_fold_add_edge.
-    apply union_same. (*SLOW:rewrite xx', yy', gg'. refl.*)
+    apply union_same.
     apply pred_geq. hyp. apply XSetFacts.add_m. hyp. apply succs_geq; hyp. hyp.
     apply union_same. rewrite xx', yy', gg'. refl. hyp.
   Qed.
@@ -226,17 +226,17 @@ the transitive closure of [id x y U g] *)
     intros a b c. unfold Relation_Operators.union, prod.
     rewrite !add_iff. repeat rewrite In_preds_rel, In_succs_rel. split_all.
     (* g a b /\ eq x b /\ eq y c *)
-    (*SLOW*)rewrite H0, H1. intuition auto with *.
+    rewrite H0, H1. intuition auto with *.
     (* g a b /\ g b x /\ eq y c *)
     left. split_all. right. apply tg with b; hyp.
     (* g a b /\ eq x b /\ g y c *)
-    (*SLOW*)rewrite H0. tauto.
+    rewrite H0. tauto.
     (* g a b /\ g b x /\ g y c *)
     left. split_all. right. apply tg with b; hyp.
     (* g b c /\ eq x a /\ eq y b *)
-    (*SLOW*)rewrite H, H1. intuition auto with *.
+    rewrite H, H1. intuition auto with *.
     (* g b c /\ g a x /\ eq y b *)
-    (*SLOW*)rewrite H1. tauto.
+    rewrite H1. tauto.
     (* g b c /\ eq x a /\ g y b *)
     left. split_all. right. apply tg with b; hyp.
     (* g b c /\ g a x /\ g y b *)

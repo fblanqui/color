@@ -39,7 +39,7 @@ Module MatrixInt (Export MI : TMatrixInt).
   Module Conf <: MatrixMethodConf.
 
     Module Export OSRT := BigNOrdSemiRingT.
-    Module Export M := Matrix OSRT.
+    Module Export M := BigNMatrix.
 
     Definition sig := sig.
     Definition dim := dim.

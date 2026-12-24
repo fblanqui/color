@@ -14,6 +14,8 @@ From Stdlib Require Import Setoid Morphisms.
 From CoLoR Require Import VecUtil RelUtil SemiRing OrdSemiRing NatUtil
   LogicUtil.
 
+Create Rewrite HintDb arith.
+
 Module VectorArith (SRT : SemiRingType).
 
   Module Export SR := SemiRing SRT.
@@ -240,7 +242,8 @@ Module VectorArith (SRT : SemiRingType).
   (***********************************************************************)
   (** hints *)
 
-  Global Hint Rewrite vector_plus_zero_l vector_plus_zero_r add_vectors_cons : arith.
+  Global Hint Rewrite vector_plus_zero_l vector_plus_zero_r add_vectors_cons
+    : arith.
 
 End VectorArith.
 

@@ -161,6 +161,8 @@ Section Computability_theory.
   Variable R_abs_reduct : forall M (Mabs: isAbs M) N, M -R-> N ->
     exists Nabs: isAbs N, absBody Mabs -R-> absBody Nabs.
 
+  Create HintDb comp.
+
   Hint Resolve R_type_preserving R_env_preserving R_var_normal : comp.
 
   Lemma R_right_app_monotonous : forall M N M' N' (M'app: isApp M')

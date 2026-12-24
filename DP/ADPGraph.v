@@ -275,9 +275,9 @@ apply restricted_dp_graph. exact H13. simpl in H15. lia. clear H10.
 (* end of the proof of (A) *)
 ded (Hcycle h H14). do 2 destruct H10. ded (in_elim H10).
 do 2 destruct H15. exists (x5++x9++x14). exists x13. exists (x15++x12++x4::x8).
-intuition. rewrite !app_ass. trans (x5++(x4::x7)++x4::x8). refl.
-rewrite H11, app_ass. trans (x5++x9++(x10::x11)++x12++x4::x8).
-simpl. rewrite app_ass. refl. rewrite H15, app_ass. refl.
+intuition. rewrite <- !app_assoc. trans (x5++(x4::x7)++x4::x8). refl.
+rewrite H11, <- app_assoc. trans (x5++x9++(x10::x11)++x12++x4::x8).
+simpl. rewrite <- app_assoc. refl. rewrite H15, <- app_assoc. refl.
 (* consequence of (A) *)
 do 4 destruct H8. unfold l' in H8. ded (chain_dps_app' H8 H3).
 do 2 destruct H10.

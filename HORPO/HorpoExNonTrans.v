@@ -42,7 +42,7 @@ Module Sig <: Signature.
 
   Lemma functionSymbolsNotEmpty : FunctionSymbol.
 
-  Proof a.
+  Proof. exact a. Qed.
 
   Definition f_type (f : FunctionSymbol) :=
     match f with

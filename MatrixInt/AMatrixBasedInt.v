@@ -38,7 +38,6 @@ Module Type MatrixMethodConf.
 
   Abbreviation vec := (vec dim).
   Abbreviation eq_vec := (Vforall2 eqA (n:=dim)).
-  Notation "x =v y" := (eq_vec x y).
   Abbreviation mat_eqA := (@mat_eqA dim dim).
   Abbreviation mat_eqA_st := (@mat_eqA_equiv dim dim). 
   Abbreviation matrixInt := (matrixInt A matrix).
@@ -412,7 +411,7 @@ Module MatrixBasedInt (Export MC : MatrixMethodConf).
         mint_eval (k:=k) val (mkMatrixInt c (combine_matrices Vnil)) =v c.
 
       Proof.
-        intros. unfold mint_eval. simpl. (*SLOW*)autorewrite with arith.
+        intros. unfold mint_eval. simpl. autorewrite with arith.
         trans (c [+] @zero_vec dim). apply vector_plus_mor. refl.
         apply add_vectors_zero. apply Vforall_nth_intro. intros.
         rewrite Vnth_map2, combine_matrices_nil, Vnth_const.
@@ -436,7 +435,7 @@ Module MatrixBasedInt (Export MC : MatrixMethodConf).
         intros. unfold mint_eval. simpl.
         set (vali := Vbuild (A := vec) (fun i (_ : i < k) => dom2vec (val i))).
         rewrite combine_matrices_cons.
-        (*SLOW*)autorewrite with arith. rewrite <- !vector_plus_assoc.
+        autorewrite with arith. rewrite <- !vector_plus_assoc.
         apply vector_plus_mor. refl.
         rewrite vector_plus_assoc, (vector_plus_comm _ c_tl),
           <- vector_plus_assoc.
@@ -449,7 +448,7 @@ Module MatrixBasedInt (Export MC : MatrixMethodConf).
         mat_vec_prod M (mint_eval val mi).
 
       Proof.
-        unfold mint_eval. intros. simpl. (*SLOW*)autorewrite with arith.
+        unfold mint_eval. intros. simpl. autorewrite with arith.
         rewrite mat_vec_prod_distr_vec. apply vector_plus_mor. refl.
         set (gen := Vbuild (A:=vec) (fun i (_ : i < k) => dom2vec (val i))).
         rewrite (mat_vec_prod_distr_add_vectors M 
@@ -475,7 +474,7 @@ Module MatrixBasedInt (Export MC : MatrixMethodConf).
         induction i; intros.
         (* i = 0 *)
         VOtac. simpl.
-        unfold mi_eval_aux, add_vectors. simpl. (*SLOW*)autorewrite with arith.
+        unfold mi_eval_aux, add_vectors. simpl. autorewrite with arith.
         sym. apply mint_eval_const.
         (* i > 0 *)
         VSntac v. simpl mi_eval_aux.

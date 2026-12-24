@@ -79,7 +79,7 @@ Module Export Def.
         forall u u' v v', u ~~ u' -> v ~~ v' -> R u' v' -> clos_aeq u v.
 
       (** "Alpha-transitive closure" of a relation on terms:
-         [S*] is the (reflexive) transitive closure of [S U aeq]. *)
+         [S#] is the (reflexive) transitive closure of [S U aeq]. *)
 
       Inductive clos_aeq_trans : relation Te :=
       | at_step : forall u v, R u v -> clos_aeq_trans u v
@@ -126,7 +126,7 @@ Module Make (Export L : L_Struct).
   Abbreviation vaeq := (Vforall2 aeq).
   Infix "~~" := aeq (at level 70).
   Infix "~~~" := vaeq (at level 70).
-  Notation "R '*'" := (clos_aeq_trans R) (at level 1).
+  Notation "R #" := (clos_aeq_trans R) (at level 1).
 
   (** [aeq] is the smallest equivalence containing the monotone
   closure of [aeq_top]. *)
@@ -725,7 +725,7 @@ variables. *)
     rewrite p, not_mem_iff. hyp. rewrite h1. hyp.
     intro h. gen (hs3 _ h). set_iff. tauto.
     intro h. gen (hs3 _ h). set_iff. tauto.
-  (*SLOW*)Qed.
+  Qed.
 
   (** [fun u v => subs (single x u) v] is compatible with [aeq]. *)
 
@@ -1165,8 +1165,10 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
   Proof.
     intros s s' ss' t u tu. subst s'.
     inversion tu; inversion H1; subst; clear tu H1.
-    (*VERY SLOW*)rewrite H0, H, 2!subs_comp.
-    apply clos_aeq_intro_refl. apply subs_step. hyp.
+    eapply clos_aeq_intro.
+    etransitivity. apply subs_aeq. refl. apply H. apply subs_comp.
+    etransitivity. apply subs_aeq. refl. apply H0. apply subs_comp.
+    apply subs_step. hyp.
   Qed.
 
   (** [clos_aeq o clos_mon] preserves stability by substitution. *)
@@ -1287,9 +1289,9 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
 
     Variable S : relation Te.
 
-    (** [S*] is a quasi-ordering. *)
+    (** [S#] is a quasi-ordering. *)
 
-    Global Instance atc_preorder : PreOrder (S* ).
+    Global Instance atc_preorder : PreOrder (S#).
 
     Proof.
       split.
@@ -1297,13 +1299,13 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
       intros x y z xy yz. apply at_trans with y; hyp.
     Qed.
 
-    (** [S*] is compatible with alpha-equivalence if [S] so is. *)
+    (** [S#] is compatible with alpha-equivalence if [S] so is. *)
 
     Section aeq.
 
       Variable S_aeq : Proper (aeq ==> aeq ==> impl) S.
 
-      Global Instance atc_aeq : Proper (aeq ==> aeq ==> impl) (S* ).
+      Global Instance atc_aeq : Proper (aeq ==> aeq ==> impl) (S#).
 
       Proof.
         intros x x' xx' y y' yy' h. revert x y h x' xx' y' yy'.
@@ -1314,7 +1316,7 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
       Qed.
 
       (*COQ: if removed, Coq fails in LComp*)
-      Global Instance atc_aeq_iff : Proper (aeq ==> aeq ==> iff) (S* ).
+      Global Instance atc_aeq_iff : Proper (aeq ==> aeq ==> iff) (S#).
 
       Proof.
         intros x x' xx' y y' yy'. split; intro h; eapply atc_aeq.
@@ -1324,7 +1326,7 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
       (** Inversion lemma for [clos_aeq_trans]. *)
 
       Lemma clos_aeq_trans_inv : forall t u,
-        S* t u -> t ~~ u \/ exists v, S t v /\ S* v u.
+        S# t u -> t ~~ u \/ exists v, S t v /\ S# v u.
 
       Proof.
         induction 1. firstorder auto with crelations. fo. destruct IHclos_aeq_trans1 as [h|[t [h1 h2]]].
@@ -1336,13 +1338,13 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
 
     End aeq.
 
-    (** [S*] is stable by substitution if [S] so is. *)
+    (** [S#] is stable by substitution if [S] so is. *)
 
     Section subs.
 
       Variable subs_S : Proper (Logic.eq ==> S ==> S) subs.
 
-      Global Instance subs_atc : Proper (Logic.eq ==> S* ==> S* ) subs.
+      Global Instance subs_atc : Proper (Logic.eq ==> S# ==> S#) subs.
 
       Proof.
         intros s s' ss' x y xy. subst s'. revert x y xy. induction 1.
@@ -1353,7 +1355,7 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
 
 (*REMOVE?*)
       Global Instance rename_atc :
-        Proper (Logic.eq ==> Logic.eq ==> S* ==> S* ) rename.
+        Proper (Logic.eq ==> Logic.eq ==> S# ==> S#) rename.
 
       Proof.
         intros x x' xx' y y' yy' u u' uu'. unfold Def.rename.
@@ -1362,20 +1364,20 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
 
     End subs.
 
-    (** [S*] preserves free variables if [S] so does. *)
+    (** [S#] preserves free variables if [S] so does. *)
 
     Global Instance fv_atc :
-      Proper (S --> Subset) fv -> Proper (S* --> Subset) fv.
+      Proper (S --> Subset) fv -> Proper (S# --> Subset) fv.
 
     Proof.
       intros fv_S v u uv. revert u v uv. induction 1.
       apply fv_S. hyp. rewrite H. refl. trans (fv v); hyp.
     Qed.
 
-    (** [S*] is monotone if [S] so is. *)
+    (** [S#] is monotone if [S] so is. *)
 
     Global Instance mon_atc : Monotone S -> Monotone (clos_aeq_trans S).
-      (*COQ does not recognize [S*] as [clos_aeq_trans S]*)
+      (*COQ does not recognize [S#] as [clos_aeq_trans S]*)
 
     Proof.
       intro h. split.
@@ -1390,7 +1392,7 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
       apply at_step. mon. apply at_aeq. mon. trans (Lam x v); hyp.
     Qed.
 
-    Global Instance App_atc : Monotone S -> Proper (S* ==> S* ==> S* ) App.
+    Global Instance App_atc : Monotone S -> Proper (S# ==> S# ==> S#) App.
 
     Proof.
       intros m u u' uu' v v' vv'. trans (App u' v).
@@ -1402,17 +1404,17 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
       apply at_step. mon. apply at_aeq. mon. trans (App u' v); hyp.
     Qed.
 
-    Global Instance Lam_atc : Monotone S -> Proper (Logic.eq ==> S* ==> S* ) Lam.
+    Global Instance Lam_atc : Monotone S -> Proper (Logic.eq ==> S# ==> S#) Lam.
 
     Proof.
       intros m x x' xx' u u' uu'. subst x'. revert u u' uu'. induction 1.
       apply at_step. mon. apply at_aeq. mon. trans (Lam x v); hyp.
     Qed.
 
-    (** A predicate is stable by [S*] if it is stable by [~~] and [S]. *)
+    (** A predicate is stable by [S#] if it is stable by [~~] and [S]. *)
 
     Global Instance proper_atc P : Proper (aeq ==> impl) P ->
-      Proper (S ==> impl) P -> Proper (S* ==> impl) P.
+      Proper (S ==> impl) P -> Proper (S# ==> impl) P.
 
     Proof.
       intros P_aeq P_S_aeq u v uv hu; revert u v uv hu. induction 1; intro hu.
@@ -1446,7 +1448,7 @@ while [subs (comp s1 s2) u = Lam y (Var x)] since [comp s1 s2 x = s2 y
 
       intros [x [uusx [y [xy yvvs]]]]. revert uusx yvvs xy. VSntac x. VSntac y.
       rewrite !Vforall2_cons_eq. intros [h1 h2] [i1 i2] h. inversion h.
-      left. subst x0 y0 x'. (*VERY SLOW*)rewrite h1, <- i1, h2, H5, i2. split.
+      left. subst x0 y0 x'. rewrite h1, <- i1, h2, H5, i2. split.
       apply incl_clos_aeq. hyp. refl.
       right. subst x0 y0 y'. rewrite h1, H4, i1. split. refl. 
       ex (Vtail x). intuition. ex (Vtail y). intuition.

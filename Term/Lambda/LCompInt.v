@@ -106,16 +106,16 @@ End BI_Struct.
 given an ST structure for terms, a CP structure for the rewrite
 relation, and a BI structure. *)
 
-Module Make (Export ST : ST_Struct)
-  (Export CP : CP_Struct with Module L := ST.L)
-  (Export BI : BI_Struct with Module ST := ST).
+Module Make (Export ST_ : ST_Struct)
+  (Export CP : CP_Struct with Module L := ST_.L)
+  (Export BI : BI_Struct with Module ST := ST_).
 
   Module Import P := OrderedTypeFacts BOrd.
-  Module Export CS := LCompSimple.Make ST CP.
+  (*SLOW:0.5s*)Module Export CS := LCompSimple.Make ST CP.
 
   (*COQ: why is it needed?*)
   Infix "=>R" := (clos_aeq (clos_mon Rh)).
-  Infix "=>R*" := (R_aeq* ).
+  Infix "=>R*" := (R_aeq#).
 
 (****************************************************************************)
 (** ** Properties of [supterm_acc]. *)
@@ -355,7 +355,7 @@ of some variant of the following monotone function [G]. *)
 
     Definition G I : set Te := fun t =>
       SN R_aeq t /\ forall f, output_base (typ f) = a ->
-        forall ts : Tes (arity (typ f)), R_aeq* t (apps (Fun f) ts) ->
+        forall ts : Tes (arity (typ f)), R_aeq# t (apps (Fun f) ts) ->
           forall i (hi : Acc f i),
             int I (Vnth (inputs (typ f)) (Acc_arity hi))
                   (Vnth ts (Acc_arity hi)).

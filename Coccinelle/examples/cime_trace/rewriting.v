@@ -12,12 +12,14 @@ Section Inclusion.
   Hypothesis Incl : inclusion _ R1 R2.
 
   Theorem SN_incl : forall x : A , SN R2 x -> SN R1 x. 
+    Proof.
     unfold transp.
     intros.
     eapply Inclusion.Acc_incl ; eauto.
   Qed.
 
   Theorem termine_incl : termine R2 -> termine R1. 
+    Proof.
     unfold transp.
     intros.
     eapply Inclusion.wf_incl ; eauto.
@@ -39,6 +41,7 @@ Section Terminaison.
 
   Theorem no_infinite_sequence2 : forall x : T , SN R x ->
     ~(exists f : nat -> T , f 0 = x /\ forall i : nat , f i -R> f (i+1)) . 
+    Proof.
     intros.
     induction H.
     intuition.
@@ -79,6 +82,7 @@ Section Terminaison.
 
   Lemma termineR2aux :
     termine R -> forall x, SN R2 x /\ (forall y, R y x -> SN R2 y).
+    Proof.
     intros.
     apply Acc_ind 
       with (R:=R) (P:=fun x =>  (SN R2 x) /\ (forall y, R y x -> (SN R2 y))).
@@ -95,6 +99,7 @@ Section Terminaison.
   Qed.
 
   Theorem termineR2 : termine R -> termine R2.
+    Proof.
     intros rtermine.
     red.
     intros a.

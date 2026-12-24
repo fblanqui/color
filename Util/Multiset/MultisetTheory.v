@@ -37,7 +37,7 @@ Module Multiset (MC : MultisetCore).
 
   End NewOperations.
 
-  Notation "{{ x , y }}" := (pair x y) (at level 5) : msets_scope.
+  Notation "{{ x , y }}" := (pair x y) (at level 0) : msets_scope.
   Notation "x 'in' M" := (member x M) (at level 10) : msets_scope.
 
   Ltac mset_unfold := repeat progress unfold insert,remove,pair,member.
@@ -191,7 +191,7 @@ Module Multiset (MC : MultisetCore).
 
     Proof. solve_meq. Qed.
 
-    Lemma intersection_comm M N : M # N =mul= N # M.
+    Lemma intersection_comm M N : M ∩ N =mul= N ∩ M.
 
     Proof. try_solve_meq. Qed.
 
@@ -701,7 +701,7 @@ Module Multiset (MC : MultisetCore).
   Section MultisetLemmas2.
 
     Lemma double_split L R U D :
-      L + R =mul= U + D -> R =mul= (R # D) + (U - L).
+      L + R =mul= U + D -> R =mul= (R ∩ D) + (U - L).
 
     Proof.
       intros; try_solve_meq.

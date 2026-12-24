@@ -11,6 +11,7 @@ for the development of theory of simpe typed lambda-calculus.
 Set Implicit Arguments.
 
 Create HintDb terms.
+Create Rewrite HintDb terms.
 
 Module Type BaseTypes.
 

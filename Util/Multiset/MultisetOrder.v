@@ -269,15 +269,15 @@ Section OrderCharacterization.
      (* 'X' not empty *)
     auto with multisets.
      (* left component ok *)
-    rewrite M1_def, (union_assoc (Z1#Z2) X1 (X2-Y1)),
-      (union_perm (Z1#Z2) X1 (X2-Y1)).
+    rewrite M1_def, (union_assoc (Z1∩Z2) X1 (X2-Y1)),
+      (union_perm (Z1∩Z2) X1 (X2-Y1)).
     apply meq_meq_union.
     apply double_split.
     rewrite (union_comm Y1 Z1), (union_comm X2 Z2), <- N1_def, <- N2_def;
       auto with multisets.
      (* right component ok *)
-    rewrite P2_def, (union_assoc (Z1#Z2) Y2 (Y1-X2)),
-      (union_perm (Z1#Z2) Y2 (Y1-X2)).
+    rewrite P2_def, (union_assoc (Z1∩Z2) Y2 (Y1-X2)),
+      (union_perm (Z1∩Z2) Y2 (Y1-X2)).
     apply meq_meq_union.
     rewrite (intersection_comm Z1 Z2).
     apply double_split.
@@ -348,15 +348,15 @@ Section OrderCharacterization.
      (* 'X' not empty *)
     auto with multisets.
      (* left component ok *)
-    rewrite M1_def, (union_assoc (Z1#Z2) X1 (X2-Y1)),
-      (union_perm (Z1#Z2) X1 (X2-Y1)).
+    rewrite M1_def, (union_assoc (Z1∩Z2) X1 (X2-Y1)),
+      (union_perm (Z1∩Z2) X1 (X2-Y1)).
     apply meq_meq_union.
     apply double_split.
     rewrite (union_comm Y1 Z1), (union_comm X2 Z2), <- N1_def, <- N2_def;
       auto with multisets.
      (* right component ok *)
-    rewrite P2_def, (union_assoc (Z1#Z2) Y2 (Y1-X2)),
-      (union_perm (Z1#Z2) Y2 (Y1-X2)).
+    rewrite P2_def, (union_assoc (Z1∩Z2) Y2 (Y1-X2)),
+      (union_perm (Z1∩Z2) Y2 (Y1-X2)).
     apply meq_meq_union.
     rewrite (intersection_comm Z1 Z2).
     apply double_split.

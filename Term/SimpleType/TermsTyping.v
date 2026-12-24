@@ -67,7 +67,7 @@ Resolve, otherwise it does not work! *)
   #[global] Hint Resolve eq_Preterm_dec : terms.
 
   Lemma isVarDecl_dec : forall E x,
-    {A: SimpleType | E |= x := A} + {E |= x :!}.
+    {A: SimpleType | E |= x := A} + {E |=! x}.
 
   Proof.
     intros; unfold VarUD.
