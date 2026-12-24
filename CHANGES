@@ -1,3 +1,7 @@
+
+- Notation levels: {{ x }} and {{ x , y }} are now at level 0, and z
+  [[ x , y ]] is at level 1 instead of 30.
+
 -----------------------------------------------------------------------------
 25-11-11: RELEASE OPAM 1.8.6 for rocq-prover 9.0
 
