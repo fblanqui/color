@@ -336,9 +336,8 @@ Lemma eucl_div_unique b q1 r1 q2 r2 :
 Proof.
 intros.
 assert ((q1-q2)*b=r2-r1). nia.
-assert ((q2-q1)*b=r1-r2). (*nia works but is slow*)
+assert ((q2-q1)*b=r1-r2).
 rewrite Nat.mul_sub_distr_r. clear H2; lia.
-(*nia works but is slow*)
 destruct (le_gt_dec r1 r2).
 (* r1 <= r2 *)
 destruct (eq_nat_dec r1 r2).

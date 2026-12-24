@@ -380,7 +380,7 @@ End CC_SystemT.
 (****************************************************************************)
 (** ** Termination proof of System T. *)
 
-(*VERY SLOW*)
+(*SLOW:2.5s*)
 Module Export SN := SN_rewrite CC_SystemT RS_SystemT DLQO_SystemT.
 
 From CoLoR Require Import Lexico.

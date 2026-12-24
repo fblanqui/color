@@ -600,9 +600,9 @@ Module TermsBeta (Sig : TermsSig.Signature).
       tail (env M) [-] subst_dom G [+] subst_ran G [+] 
       (tail (env P) [-] subst_dom G [+] subst_ran G)).
     destruct (subst_empty_dec G).
-    (*SLOW*)destruct (env M); destruct (env P); try destruct o;
+    destruct (env M); destruct (env P); try destruct o;
       try destruct o0; simpl; (autorewrite with terms using simpl); try_solve.
-    (*VERY SLOW*)destruct (env M); destruct (env P); try destruct o;
+    (*SLOW:0.7s*)destruct (env M); destruct (env P); try destruct o;
       try destruct o0; simpl; (autorewrite with terms using simpl); 
       try destruct (subst_ran G); try destruct (subst_dom G);
       try destruct e; try destruct o; try destruct o0; try_solve.

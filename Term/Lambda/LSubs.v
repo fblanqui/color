@@ -932,7 +932,7 @@ Module Make (Export L : L_Struct).
 
   Proof.
     induction u; simpl. refl. refl. rewrite IHu1, IHu2. refl.
-    unfold Def.var; ens. (*VERY SLOW*)rewrite fvcodom_id, empty_b.
+    unfold Def.var; ens. rewrite fvcodom_id, empty_b.
     f_equal. rewrite <- IHu at 2. apply subs_seq.
     intros y hy. unfold Def.update. eq_dec y x. rewrite e. refl. refl.
   Qed.
@@ -987,7 +987,7 @@ Module Make (Export L : L_Struct).
     intro y. rewrite domain_empty, fvcod_empty. set_iff. tauto.
 
     (* app *)
-    rewrite IHu1, IHu2. simpl. intro y. (*SLOW*)set_iff.
+    rewrite IHu1, IHu2. simpl. intro y. set_iff.
     rewrite !In_fvcod, !In_domain. set_iff. split_all; try tauto.
     right. ex x. revert H. rewrite !In_domain. set_iff. tauto.
     right. ex x. revert H. rewrite !In_domain. set_iff. tauto.
@@ -1778,7 +1778,6 @@ In fact, these properties won't be used later. Instead, we will use similar prop
 
     rewrite !andb_true_iff. intros [[[h1 h2] h3] h4].
     rewrite h1, h3, h4. simpl.
-    (*SLOW:rewrite union_sym, <- add_union_singleton. refl.*)
     assert (e : var_notin (union (fv u) (singleton y))
                 = var_notin (add y (fv u))).
     apply var_notin_e. rewrite union_sym, <- add_union_singleton. refl.
@@ -2141,7 +2140,7 @@ In fact, these properties won't be used later. Instead, we will use similar prop
     = subs1 (update x' (Var y') (update x (Var y') s)) u.
 
   Proof.
-    induction u; intro s; simpl; (*SLOW*)set_iff; intros h1 h2 h3 h4.
+    induction u; intro s; simpl; set_iff; intros h1 h2 h3 h4.
     (* var *)
     rename x0 into z. unfold Def.update.
     eq_dec z x; eq_dec z x'; simpl.

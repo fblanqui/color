@@ -111,7 +111,7 @@ Module Make (Export ST_ : ST_Struct)
   (Export BI : BI_Struct with Module ST := ST_).
 
   Module Import P := OrderedTypeFacts BOrd.
-  Module Export CS := LCompSimple.Make ST CP.
+  (*SLOW:0.5s*)Module Export CS := LCompSimple.Make ST CP.
 
   (*COQ: why is it needed?*)
   Infix "=>R" := (clos_aeq (clos_mon Rh)).

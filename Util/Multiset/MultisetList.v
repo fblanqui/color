@@ -70,7 +70,7 @@ Section SpecConformation.
      induction M.
      auto.
      intros; simpl.
-     destruct (eqA_dec x a); destruct (eqA_dec y a); intros;
+     (*SLOW:3.5s*)destruct (eqA_dec x a); destruct (eqA_dec y a); intros;
        solve [ absurd (y =A= a); eauto with sets
              | assert (x / M = y / M); auto ].
   Qed.
@@ -145,7 +145,7 @@ Section SpecConformation.
     induction M; intros.
     auto.
     simpl; destruct (eqA_dec a0 a).
-    destruct (eqA_dec x a);
+    (*SLOW:2.9s*)destruct (eqA_dec x a);
       solve [absurd (x =A= a); eauto with sets | trivial].
     simpl; destruct (eqA_dec x a).
     rewrite (IHM a0 x); trivial.

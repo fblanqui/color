@@ -466,7 +466,7 @@ End Make.
 Module SN_beta_eta (Export ST : ST_Struct).
 
   Module Import CP := CP_beta_eta ST.L.
-  Module Import SN := Make ST CP.
+  (*SLOW:0.6s*)Module Import SN := Make ST CP.
 
   Lemma neutral_apps_fun : forall f n (us : Tes n), neutral (apps (Fun f) us).
 

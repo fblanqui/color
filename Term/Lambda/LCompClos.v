@@ -209,7 +209,7 @@ End CC_Struct.
 Module Comp (Export CC : CC_Struct)
   (Export CP : CP_Struct with Module L := CC.BI.ST.L).
 
-  Module Export CS := LCompSimple.Make CC.BI.ST CP.
+  (*SLOW:0.5s*)Module Export CS := LCompSimple.Make CC.BI.ST CP.
   Module Export C := LCall.Make CC.BI.ST.
 
   Section comp.
@@ -381,7 +381,7 @@ Module Termin (Export CC : CC_Struct)
 
   Module CP := CP_beta_eta_rewrite RS.
 
-  Module Export C := Comp CC CP.
+  (*SLOW:0.8s*)Module Export C := Comp CC CP.
 
   Section termin.
 
@@ -516,9 +516,9 @@ Module SN_rewrite (Export CC : CC_Struct)
   (Export RS : RS_Struct with Module L := CC.BI.ST.L)
   (Export CO : DLQO_Struct with Module ST := CC.BI.ST).
 
-  Module Import T := Termin CC RS.
+  (*SLOW:1.5s*)Module Import T := Termin CC RS.
 
-  Module Export CI := LCompInt.Make CC.BI.ST CP BI.
+  (*SLOW:0.7s*)Module Export CI := LCompInt.Make CC.BI.ST CP BI.
 
   Module Import L := LCall.Lex CO.
 
@@ -576,8 +576,8 @@ Module SN_rewrite (Export CC : CC_Struct)
     intro l; inversion l; clear l; subst.
     apply left_lex. hyp.
     apply right_lex. destruct H0 as [H0|H0].
-    left. rewrite <- h, <- h0. hyp.
-    right. rewrite <- h, <- h0. hyp.
+    left. (*SLOW:1.2s*)rewrite <- h, <- h0. hyp.
+    right. (*SLOW:0.6s*)rewrite <- h, <- h0. hyp.
   Qed.
 
   Global Instance gt2_mcaeq : Proper (mcaeq ==> mcaeq ==> impl) gt2.
