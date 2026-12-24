@@ -433,7 +433,6 @@ End ST_Struct.
 
 Module Make (Export ST : ST_Struct).
 
-  #[warnings="-notation-incompatible-prefix"]
   Module Export B := LBeta.Make ST.L.
 
 (****************************************************************************)

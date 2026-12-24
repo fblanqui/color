@@ -132,7 +132,6 @@ Module CP_beta_eta (L_ : L_Struct) <: CP_Struct.
 
   Module L := L_.
 
-  #[warnings="-notation-incompatible-prefix"]
   Module Import B := LBeta.Make L.
   Module Import E := LEta.Make L.
 
@@ -248,7 +247,6 @@ Module Make (Export CP : CP_Struct).
 
   Abbreviation arr := (@arr F X).
 
-  #[warnings="-notation-incompatible-prefix"]
   Module Export B := LBeta.Make L.
   Module Export E := LEta.Make L.
 
@@ -352,9 +350,9 @@ Module Make (Export CP : CP_Struct).
 
   (** Alpha-transitive closure of [=>R]. *)
 
-  Infix "=>R*" := (R_aeq* ) (at level 70).
+  Infix "=>R*" := (R_aeq#) (at level 70).
 
-  Abbreviation satc := (subs_rel (R_aeq* )).
+  Abbreviation satc := (subs_rel (R_aeq#)).
 
   Lemma subs_satc u s s' : satc (fv u) s s' -> subs s u =>R* subs s' u.
 
@@ -549,7 +547,7 @@ Module Make (Export CP : CP_Struct).
     cut (B v0). intro h. apply h. refl.
     (* Since [P] satisfies [cp_sn], [v0] is SN wrt [R_aeq] and thus
     wrt the restriction of [R_aeq] of the reducts of [v0]. *)
-    set (S := RelUtil.restrict (R_aeq* v0) R_aeq). cut (SN S v0).
+    set (S := RelUtil.restrict (R_aeq# v0) R_aeq). cut (SN S v0).
     2:{ apply wf_restrict_sn. intros v hv. eapply proper_atc. class.
     2: apply hv. class. apply P_sn. hyp. }
     (* We prove that every reduct of [v0] is computable by
@@ -576,7 +574,7 @@ Module Make (Export CP : CP_Struct).
     rewrite <- i1. apply clos_aeq_intro_refl. hyp.
     rewrite i2. (*COQ: rewrite <- v0v does not work*)
     gen (proper_atc P_aeq P_red); intro P_reds.
-    assert (h : Proper (Logic.eq ==> R_aeq* ==> aeq ==> R_aeq* ) subs_single).
+    assert (h : Proper (Logic.eq ==> R_aeq# ==> aeq ==> R_aeq#) subs_single).
     apply subs_single_mon_preorder_aeq; class. rewrite <- v0v. hyp.
     (* app_r *)
     rewrite ww', i1. apply IH.

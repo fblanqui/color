@@ -40,7 +40,6 @@ End eta_top.
 
 Module Make (Export L : L_Struct).
 
-  #[warnings="-notation-incompatible-prefix"]
   Module Export A := LAlpha.Make L.
 
   Abbreviation In := (@Ens_In X ens_X).

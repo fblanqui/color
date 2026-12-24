@@ -239,7 +239,6 @@ End DLQO_Struct.
 
 Module Make (Export ST : ST_Struct).
 
-  #[warnings="-notation-incompatible-prefix"]
   Module Export A := LAlpha.Make ST.L.
 
   Abbreviation call := (@call F X).
@@ -364,7 +363,6 @@ End Make.
 
 Module Lex (Export CO : DLQO_Struct).
 
-  #[warnings="-notation-incompatible-prefix"]
   Module Export M := Make CO.ST.
 
   Section gt_call.

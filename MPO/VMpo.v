@@ -57,7 +57,6 @@ Module Make (Import S : VMpo_Struct).
 (***********************************************************************)
 (** multisets on terms *)
   
-  #[warnings="-notation-incompatible-prefix"]
   Module Export LMO := MultisetListOrder.MultisetListOrder Term_dec.
 
 (***********************************************************************)

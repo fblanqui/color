@@ -32,7 +32,6 @@ Module Horpo (S : TermsSig.Signature)
   Module Export T := Terms.Terms S.
 
   Module MSetCore := MultisetList.MultisetList TermsEqset_dec.
-  #[warnings="-notation-incompatible-prefix"]
   Module Export MSet := MultisetTheory.Multiset MSetCore.
 
   Module Export MSetOrd := MultisetOrder.MultisetOrder MSetCore.

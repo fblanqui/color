@@ -41,7 +41,7 @@ End Operations.
   Notation "{{ x }}" := (singleton x) (at level 0) : msets_scope.
   Infix "+" := union : msets_scope.
   Infix "-" := diff : msets_scope.
-  Infix "#" := intersection (at level 50, left associativity) : msets_scope.
+  Infix "∩" := intersection (at level 50, left associativity) : msets_scope.
   Infix "/" := mult : msets_scope.
 
   Delimit Scope msets_scope with msets.
