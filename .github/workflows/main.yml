@@ -5,9 +5,17 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/main.yml'
+      - '**.v'
+      - 'Makefile'
+      - 'opam'
   push:
-    paths-ignore:
-      - '**/*.md'
+    paths:
+      - '.github/workflows/main.yml'
+      - '**.v'
+      - 'Makefile'
+      - 'opam'
   workflow_dispatch:
 
 jobs:
@@ -17,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        coq_version: [dev, 9.2]
+        coq_version: ['dev', '9.3.1', '9.2']
     steps:
       - uses: actions/checkout@v7
       - uses: coq-community/docker-coq-action@v1
