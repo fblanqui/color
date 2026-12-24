@@ -18,7 +18,6 @@ Module MPO (PT : VPrecedenceType).
   #[warnings="-notation-overridden"]
   Module Export S := Status PT.
 
-  #[warnings="-register-all"]
   Inductive lt_mpo : relation term :=
     | mpo1 : forall f g ss ts, g <F f -> 
         (forall t, In t ts -> lt_mpo t (Fun f ss)) -> 

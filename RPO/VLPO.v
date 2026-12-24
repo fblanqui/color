@@ -18,7 +18,6 @@ Module LPO (PT : VPrecedenceType).
   #[warnings="-notation-overridden"]
   Module Export S := Status PT.
 
-  #[warnings="-register-all"]
   Inductive lt_lpo : relation term :=
     | lpo1 : forall f g ss ts, g <F f -> 
         (forall t, In t ts -> lt_lpo t (Fun f ss)) -> 

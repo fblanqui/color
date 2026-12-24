@@ -21,6 +21,14 @@ Definition decidable1 A P := forall x : A, {P x}+{~P x}.
 Definition decidable2 A B P := forall (x : A) (y : B), {P x y}+{~P x y}.
 
 (***********************************************************************)
+(** Predicates used to generate the induction principles of inductive
+types nested in [and], [or] and [ex]. *)
+
+Scheme All for and.
+Scheme All for or.
+Scheme All for ex.
+
+(***********************************************************************)
 (** Abbreviations of some basic Coq tactics. *)
 
 Ltac hyp := assumption || (symmetry; assumption).

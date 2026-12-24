@@ -140,6 +140,8 @@ Module LexOrder (ES : Eqset).
 
   End Lex.
 
+  Scheme All for lex.
+
   Lemma lex_lifting : forall (r : relation ES.A) (l : list ES.A), 
     Accs r l -> Restricted_acc (Accs r) (lex r) l.
 

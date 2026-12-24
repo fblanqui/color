@@ -2,6 +2,7 @@
 (** * Equational theory on a term algebra *)
 
 From Stdlib Require Import List Relations Wellfounded Arith.
+From CoLoR Require LogicUtil.
 From CoLoR Require Import closure more_list weaved_relation term equational_theory_spec
      rwr_strategies dp rpo.
 
@@ -188,7 +189,6 @@ absurd (R t1 (Var v2)); trivial.
 discriminate.
 Qed.
 
-#[warnings="-register-all"]
 Inductive Psi : relation term :=
    | Psi_at_top : forall s t, axiom R s t -> (inner R) t -> Psi s t
    | Psi_in_context : 

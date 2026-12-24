@@ -2,6 +2,9 @@
 - Notation levels: {{ x }} and {{ x , y }} are now at level 0, and z
   [[ x , y ]] is at level 1 instead of 30.
 
+- The principles for types nested in and, or or ex are now stronger
+  for anything that loads LogicUtil.
+
 -----------------------------------------------------------------------------
 25-11-11: RELEASE OPAM 1.8.6 for rocq-prover 9.0
 
