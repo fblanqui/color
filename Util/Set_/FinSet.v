@@ -306,11 +306,6 @@ list of elements. *)
 
   Proof. unfold Pf_equiv. auto. Qed.
 
-  (*FIXME?Coq warning:
-  witness does not respect the uniform inheritance condition*)
-  #[warnings="-uniform-inheritance"]
-  Coercion Pf_equiv_of : equiv >-> Pf_equiv.
-
   Lemma Pf_equiv_of_gen (P Q : Pf) P_val Q_val :
     P [=] P_val -> Q [=] Q_val -> P_val [=] Q_val -> P =f= Q.
 

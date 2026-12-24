@@ -18,6 +18,8 @@
   sig finite: use Pf_val, mk_Pf and f_equal Pf_val instead of proj1_sig,
   exist and sig_eq.
 
+- In FinSet, Pf_equiv_of is not a coercion anymore.
+
 -----------------------------------------------------------------------------
 25-11-11: RELEASE OPAM 1.8.6 for rocq-prover 9.0
 
