@@ -223,6 +223,8 @@ Arguments output_arrow_elim [So n A B C] _.
 
 Infix "~~>" := Arr (at level 55, right associativity).
 
+Create Rewrite HintDb pos.
+
 Global Hint Rewrite pos_base pos_arrow neg_base neg_arrow : pos.
 
 Ltac simpl_pos := autorewrite with pos; simpl.
@@ -426,6 +428,7 @@ End ST_Struct.
 
 Module Make (Export ST : ST_Struct).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export B := LBeta.Make ST.L.
 
 (****************************************************************************)

@@ -16,6 +16,7 @@ From Stdlib Require Import Setoid Morphisms Basics.
 Module Computability (S : TermsSig.Signature) 
                      (Prec : Horpo.Precedence with Module S := S).
 
+  #[warnings="-notation-overridden"]
   Module Export H := Horpo.Horpo S Prec.
 
 Section Computability_def.
@@ -160,6 +161,8 @@ Section Computability_theory.
 
   Variable R_abs_reduct : forall M (Mabs: isAbs M) N, M -R-> N ->
     exists Nabs: isAbs N, absBody Mabs -R-> absBody Nabs.
+
+  Create HintDb comp.
 
   Hint Resolve R_type_preserving R_env_preserving R_var_normal : comp.
 

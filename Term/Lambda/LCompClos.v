@@ -194,6 +194,7 @@ Module Type CC_Struct.
 
   (** We assume given a BI structure. *)
 
+  #[warnings="-notation-overridden"]
   Declare Module Export BI : BI_Struct.
 
   (** Some notations. *)
@@ -206,9 +207,11 @@ End CC_Struct.
 (****************************************************************************)
 (** * Axiomatic proof of correctness of the computability closure. *)
 
+#[warnings="-notation-overridden"]
 Module Comp (Export CC : CC_Struct)
   (Export CP : CP_Struct with Module L := CC.BI.ST.L).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export CS := LCompSimple.Make CC.BI.ST CP.
   Module Export C := LCall.Make CC.BI.ST.
 
@@ -371,9 +374,11 @@ End Comp.
 whose right hand-sides are in the computability closure of their
 corresponding left hand-sides. *)
 
+#[warnings="-notation-overridden"]
 Module Termin (Export CC : CC_Struct)
   (Export RS : RS_Struct with Module L := CC.BI.ST.L).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export CR := LCompRewrite.Make RS.
 
   (** We use the CP structure for the union of beta-reduction and
@@ -512,12 +517,15 @@ corresponding left hand-sides, using the interpretation of types as
 computability predicates defined in LCompInt, and a DLQO based on the
 accessible supterm ordering for comparing function calls. *)
 
+#[warnings="-notation-overridden"]
 Module SN_rewrite (Export CC : CC_Struct)
   (Export RS : RS_Struct with Module L := CC.BI.ST.L)
   (Export CO : DLQO_Struct with Module ST := CC.BI.ST).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Import T := Termin CC RS.
 
+  #[warnings="-notation-overridden"]
   Module Export CI := LCompInt.Make CC.BI.ST CP BI.
 
   Module Import L := LCall.Lex CO.

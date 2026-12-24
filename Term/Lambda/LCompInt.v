@@ -59,6 +59,7 @@ Module Type BI_Struct.
 
   (** We assume given an ST structure. *)
 
+  #[warnings="-notation-overridden"]
   Declare Module Export ST : ST_Struct.
 
   (** We assume given a decidable total ordering structure on base
@@ -106,11 +107,13 @@ End BI_Struct.
 given an ST structure for terms, a CP structure for the rewrite
 relation, and a BI structure. *)
 
-Module Make (Export ST : ST_Struct)
-  (Export CP : CP_Struct with Module L := ST.L)
-  (Export BI : BI_Struct with Module ST := ST).
+#[warnings="-notation-overridden"]
+Module Make (Export ST_ : ST_Struct)
+  (Export CP : CP_Struct with Module L := ST_.L)
+  (Export BI : BI_Struct with Module ST := ST_).
 
   Module Import P := OrderedTypeFacts BOrd.
+  #[warnings="-notation-incompatible-prefix"]
   Module Export CS := LCompSimple.Make ST CP.
 
   (*COQ: why is it needed?*)
@@ -307,6 +310,7 @@ Module Make (Export ST : ST_Struct)
       apply clos_aeq_tc_supterm_acc_R_mon_commut.
     Qed.
 
+    #[warnings="-notation-overridden"]
     Import SetUtil RelUtil.
 
     Section restrict.
@@ -347,6 +351,7 @@ the interpretation [I_lt_a] for each base type strictly smaller than
 [a]. The interpretation of [a] itself is defined as the least fixpoint
 of some variant of the following monotone function [G]. *)
 
+  #[warnings="-notation-overridden"]
   Import SetUtil AccUtil.
 
   Section fixpoint.

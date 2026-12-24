@@ -13,6 +13,10 @@ MAKECOQ := +$(MAKE) -r -f rocq.mk
 
 VFILES := $(shell find . -name \*.v | grep -v .\# | sed -e 's|^./||g')
 
+# option not available in all supported versions of Rocq
+NO_PKG_WARNING = `rocq makefile --help 2>&1 \
+  | grep -o -e '--no-rocq-package-warning' | head -n1`
+
 default: rocq.mk
 	$(MAKECOQ)
 
@@ -21,7 +25,7 @@ time: rocq.mk
 
 config rocq.mk:
 	echo -R . $(LIBNAME) $(VFILES) > _CoqProject
-	rocq makefile -f _CoqProject -o rocq.mk
+	rocq makefile $(NO_PKG_WARNING) -f _CoqProject -o rocq.mk
 
 clean:
 	rm -f `find . -name \*~`

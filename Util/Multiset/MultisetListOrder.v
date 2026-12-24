@@ -17,6 +17,7 @@ Module MultisetListOrder (ES : Eqset_dec).
 
 (* Instantiation of MultiSets of elements of A as Lists of elements of A *)
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export FMultisetList := MultisetList ES.
 
 (* The basic relation on A needs not to be known at this point *)

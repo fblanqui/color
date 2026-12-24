@@ -49,6 +49,7 @@ End beta_top.
 
 Module Make (Export L : L_Struct).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export A := LAlpha.Make L.
 
   Abbreviation beta_top := (@beta_top F X FOrd.eq_dec XOrd.eq_dec ens_X var_notin).

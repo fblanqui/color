@@ -14,6 +14,7 @@ From CoLoR Require Import LogicUtil RelUtil BoolUtil.
 
 Create HintDb ordered_type.
 Create Rewrite HintDb Equal.
+Create Rewrite HintDb mem.
 
 Module Make (Export XSet : FSetInterface.S).
 
@@ -42,8 +43,6 @@ Module Make (Export XSet : FSetInterface.S).
 
 (***********************************************************************)
 (** database of equality lemmas on [mem]. *)
-
-  Create Rewrite HintDb mem.
 
   Global Hint Rewrite empty_b singleton_b remove_b add_b union_b inter_b diff_b
     : mem.

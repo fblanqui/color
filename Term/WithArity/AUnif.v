@@ -10,6 +10,7 @@ syntactic unification
 Set Implicit Arguments.
 
 From Stdlib Require Import Relations Wellfounded.
+#[warnings="-notation-overridden"]
 From CoLoR Require Import ASubstitution ATerm EqUtil ListUtil LogicUtil VecUtil
      AVariables BoolUtil NatUtil SN AVariables Lexico.
 From CoLoR Require MultisetNat.

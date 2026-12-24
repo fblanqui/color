@@ -22,6 +22,7 @@ Create HintDb terms_eq.
 
 Module TermsConv (Sig : TermsSig.Signature).
 
+  #[warnings="-notation-overridden"]
   Module Export TP := TermsPos.TermsPos Sig.
 
   Record EnvSubst : Type := build_envSub { 

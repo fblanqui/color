@@ -38,7 +38,7 @@ End Operations.
 
   Infix "=mul=" := meq (at level 70) : msets_scope.
   Notation "X <>mul Y" := (~meq X Y) (at level 50) : msets_scope.
-  Notation "{{ x }}" := (singleton x) (at level 5) : msets_scope.
+  Notation "{{ x }}" := (singleton x) (at level 0) : msets_scope.
   Infix "+" := union : msets_scope.
   Infix "-" := diff : msets_scope.
   Infix "#" := intersection (at level 50, left associativity) : msets_scope.

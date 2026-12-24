@@ -13,6 +13,7 @@ some prefix of nat) and definition of the cardinal of a finite set
 Set Implicit Arguments.
 
 From Stdlib Require Import Basics Morphisms Setoid.
+#[warnings="-notation-overridden"]
 From CoLoR Require Import ClassicUtil IotaUtil EpsilonUtil LogicUtil NatUtil
      FunUtil ListUtil ListNodup SetUtil BoundNat.
 
@@ -275,6 +276,7 @@ list of elements. *)
 
   Definition Pf_prf (P : Pf) : finite (Pf_val P) := proj2_sig P.
 
+  #[warnings="-ambiguous-paths"]
   Coercion Pf_prf : Pf >-> finite.
 
 (****************************************************************************)
@@ -308,6 +310,7 @@ list of elements. *)
 
   (*FIXME?Coq warning:
   witness does not respect the uniform inheritance condition*)
+  #[warnings="-uniform-inheritance"]
   Coercion Pf_equiv_of : equiv >-> Pf_equiv.
 
   Lemma Pf_equiv_of_gen (P Q : Pf) P_val Q_val :
@@ -653,6 +656,7 @@ list of elements. *)
 
   Proof. intros [X [XP Xn]] xR. hyp. Qed.
 
+#[warnings="-ambiguous-paths"]
 End S.
 
 Arguments Pcard_equiv {A P n} _ _.

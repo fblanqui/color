@@ -14,6 +14,7 @@ From Stdlib Require Import Arith Lia.
 
 Module TermsSubstConv (Sig : TermsSig.Signature).
 
+  #[warnings="-notation-overridden"]
   Module Export TS := TermsSubst.TermsSubst Sig.
 
   Record subst_conv_with (G1: Subst) (G2: Subst) (Q: EnvSubst) : Prop := {

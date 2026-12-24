@@ -40,6 +40,7 @@ End RS_Struct.
 
 Module Make (Export RS : RS_Struct).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export A := LAlpha.Make L.
 
   Lemma rule_ok : forall l r, rule l r ->
@@ -243,6 +244,7 @@ Module CP_beta_eta_rewrite (Import RS : RS_Struct) <: LComp.CP_Struct.
 
   Module L := L.
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Import S := Make RS.
   Module Import B := LBeta.Make L.
   Module Import E := LEta.Make L.

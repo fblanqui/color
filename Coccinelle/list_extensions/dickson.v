@@ -515,6 +515,7 @@ Definition A := (A * (list A))%type.
 Definition eq_A := @eq A.
 
 Lemma eq_proof : equivalence A eq_A.
+Proof.
 unfold eq_A; split.
 intro n; apply eq_refl.
 intros a1 a2 a3 H1 H2; rewrite H1; assumption.

@@ -126,6 +126,7 @@ Module Make (Export L : L_Struct).
   Abbreviation vaeq := (Vforall2 aeq).
   Infix "~~" := aeq (at level 70).
   Infix "~~~" := vaeq (at level 70).
+  #[warnings="-notation-incompatible-prefix"]
   Notation "R '*'" := (clos_aeq_trans R) (at level 1).
 
   (** [aeq] is the smallest equivalence containing the monotone

@@ -146,6 +146,7 @@ End Def.
 
 Module Make (Export L : L_Struct).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export A := LAlpha.Make L.
 
   Abbreviation replace_var := (@replace_var X XOrd.eq_dec).

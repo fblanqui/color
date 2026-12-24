@@ -156,6 +156,7 @@ End RPO_Model.
 
 Module Status (PT : VPrecedenceType).
 
+  #[warnings="-notation-overridden"]
   Module Export P := VPrecedence PT.
 
   Import MultisetListOrder.

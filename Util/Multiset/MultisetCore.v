@@ -40,7 +40,7 @@ Module Type MultisetCore.
 
   Notation "X =mul= Y" := (meq X Y) (at level 70) : msets_scope.
   Notation "X <>mul Y" := (~meq X Y) (at level 50) : msets_scope.
-  Notation "{{ x }}" := (singleton x) (at level 5) : msets_scope.
+  Notation "{{ x }}" := (singleton x) (at level 0) : msets_scope.
   Notation "X + Y" := (union X Y) : msets_scope.
   Notation "X - Y" := (diff X Y) : msets_scope.
   Notation "X # Y" := (intersection X Y) (at level 50, left associativity)

@@ -348,6 +348,7 @@ Fixpoint eq_bool (t1 t2 :term) : bool :=
    end.
 
 Lemma eq_bool_ok : forall t1 t2, match eq_bool t1 t2 with true => t1 = t2 | false => t1<> t2 end.
+Proof.
 fix eq_bool_ok0 1.
 intro t1; case t1; [intro v1 | intros f1 l1]; (intro t2; case t2; [intro v2 | intros f2 l2]); simpl.
 generalize (X.eq_bool_ok v1 v2); case (eq_var_bool v1 v2).
@@ -416,6 +417,7 @@ intros f1_diff_f2 fl1_eq_fl2; apply f1_diff_f2; injection fl1_eq_fl2; intros; as
 Defined.
 
 Definition eq_term_dec : forall t t':term, {t=t'}+{t<>t'}.
+Proof.
 intros t t'; generalize (eq_bool_ok t t').
 case (eq_bool t t').
 intro t_eq_t'; left; assumption.
@@ -423,6 +425,7 @@ intro t_diff_t'; right; assumption.
 Defined.
 
 Definition term_term_dec : forall x y:term*term, {x=y}+{~x=y}.
+Proof.
 intros [a b] [a' b'].
 case (eq_term_dec a a').
 case (eq_term_dec b b').

@@ -65,9 +65,11 @@ End Def.
 assuming that every type constant is interpreted by a computability
 predicate, and every function symbol is computable. *)
 
+#[warnings="-notation-overridden"]
 Module Make (Export ST : ST_Struct)
   (Export CP : CP_Struct with Module L := ST.L).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export C := LComp.Make CP.
   Module Export T := LSimple.Make ST.
 
@@ -396,6 +398,7 @@ Module Make (Export ST : ST_Struct)
 (****************************************************************************)
 (** ** Monotony properties of [int] and [vint]. *)
 
+  #[warnings="-notation-overridden"]
   Import SetUtil.
 
   Lemma int_equiv : forall I J T,
@@ -463,9 +466,11 @@ End Make.
 (****************************************************************************)
 (** * Termination of beta-eta-reduction. *)
 
+#[warnings="-notation-overridden"]
 Module SN_beta_eta (Export ST : ST_Struct).
 
   Module Import CP := CP_beta_eta ST.L.
+  #[warnings="-notation-incompatible-prefix"]
   Module Import SN := Make ST CP.
 
   Lemma neutral_apps_fun : forall f n (us : Tes n), neutral (apps (Fun f) us).

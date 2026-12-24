@@ -18,6 +18,7 @@ From Stdlib Require FSetAVL.
 (** sets of variables *)
 
 Module XSet := FSetAVL.Make Nat_as_OT.
+#[warnings="-notation-overridden"]
 Module Export VarSetUtil := FSetUtil.Make XSet.
 
 Lemma eqb_beq_nat x y : eqb x y = beq_nat x y.

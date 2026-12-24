@@ -66,6 +66,7 @@ End cp.
 
 Module Type CP_Struct.
 
+  #[warnings="-notation-overridden"]
   Declare Module Export L : L_Struct.
 
   Abbreviation subs := (@subs F X FOrd.eq_dec XOrd.eq_dec ens_X var_notin).
@@ -128,10 +129,11 @@ End CP_Struct.
 (****************************************************************************)
 (** * CP structure for beta-reduction alone. *)
 
-Module CP_beta_eta (L : L_Struct) <: CP_Struct.
+Module CP_beta_eta (L_ : L_Struct) <: CP_Struct.
 
-  Module L := L.
+  Module L := L_.
 
+  #[warnings="-notation-incompatible-prefix,-notation-overridden"]
   Module Import B := LBeta.Make L.
   Module Import E := LEta.Make L.
 
@@ -243,10 +245,12 @@ End CP_beta_eta.
 (****************************************************************************)
 (** * Properties of CP structures. *)
 
+#[warnings="-notation-overridden"]
 Module Make (Export CP : CP_Struct).
 
   Abbreviation arr := (@arr F X).
 
+  #[warnings="-notation-incompatible-prefix"]
   Module Export B := LBeta.Make L.
   Module Export E := LEta.Make L.
 

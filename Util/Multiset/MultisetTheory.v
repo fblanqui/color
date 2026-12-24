@@ -37,7 +37,7 @@ Module Multiset (MC : MultisetCore).
 
   End NewOperations.
 
-  Notation "{{ x , y }}" := (pair x y) (at level 5) : msets_scope.
+  Notation "{{ x , y }}" := (pair x y) (at level 0) : msets_scope.
   Notation "x 'in' M" := (member x M) (at level 10) : msets_scope.
 
   Ltac mset_unfold := repeat progress unfold insert,remove,pair,member.

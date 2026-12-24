@@ -38,6 +38,7 @@ Module Type MatrixMethodConf.
 
   Abbreviation vec := (vec dim).
   Abbreviation eq_vec := (Vforall2 eqA (n:=dim)).
+  #[warnings="-notation-overridden"]
   Notation "x =v y" := (eq_vec x y).
   Abbreviation mat_eqA := (@mat_eqA dim dim).
   Abbreviation mat_eqA_st := (@mat_eqA_equiv dim dim). 
@@ -54,6 +55,7 @@ Module Type MatrixMethodConf.
 
 End MatrixMethodConf.
 
+#[warnings="-notation-overridden"]
 Module MatrixBasedInt (Export MC : MatrixMethodConf).
 
   (*REMOVE?*)

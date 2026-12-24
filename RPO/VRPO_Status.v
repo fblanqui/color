@@ -17,7 +17,9 @@ Inductive status_name : Set :=
   
 Module RPO (PT : VPrecedenceType).
 
+  #[warnings="-notation-overridden"]
   Module Export P := VPrecedence PT.
+  #[warnings="-notation-overridden"]
   Module Export S := Status PT.
 
   Parameter status : Sig -> status_name.
@@ -52,6 +54,7 @@ End RPO.
 Module RPO_Model (PT : VPrecedenceType) <: RPO_Model with Module P := PT.
 
   Module P := PT.
+  #[warnings="-notation-overridden"]
   Module Export RPO := RPO PT.
 
   Definition tau := mytau.

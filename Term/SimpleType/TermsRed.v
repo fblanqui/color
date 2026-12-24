@@ -13,6 +13,7 @@ From CoLoR Require Import RelExtras ListExtras TermsSubstConv.
 
 Module TermsRed (Sig : TermsSig.Signature).
 
+  #[warnings="-notation-overridden"]
   Module Export TSC := TermsSubstConv.TermsSubstConv Sig.
 
   Inductive Reduction (R: relation Term) : Term -> Term -> Prop :=

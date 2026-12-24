@@ -174,6 +174,7 @@ End S.
 
 Ltac co_scc := check_eq || fail 10 "not a co_scc".
 
+#[warnings="-notation-overridden"]
 From CoLoR Require Import AVariables.
 
 Ltac graph_decomp Sig f d :=

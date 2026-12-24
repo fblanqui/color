@@ -38,6 +38,7 @@ Section S.
 
   Definition equiv : relation set := pointwise_relation A iff.
 
+  #[warnings="-notation-overridden"]
   Infix "[=]" := equiv (at level 70). (* notation already defined in ListUtil *)
 
   Definition strict_subset P Q := P [<=] Q /\ ~Q [<=] P.
@@ -360,6 +361,7 @@ Arguments rem_add [A a P] _ _.
 Arguments add_rem [A] _ [a P] _ _.
 
 Infix "[<=]" := subset (at level 70).
+#[warnings="-notation-overridden"]
 Infix "[=]" := equiv (at level 70).
 Infix "[<]" := strict_subset (at level 70).
 

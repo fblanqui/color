@@ -10,6 +10,7 @@ Infinite sets
 Set Implicit Arguments.
 
 From Stdlib Require Import Basics Morphisms Setoid Lia.
+#[warnings="-ambiguous-paths"]
 From CoLoR Require Import ClassicUtil IotaUtil EpsilonUtil LogicUtil SetUtil
      FinSet FunUtil BoundNat IotaUtil EpsilonUtil.
 

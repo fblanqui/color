@@ -340,6 +340,7 @@ Module BI_SystemT <: BI_Struct.
 
   Proof. intro b. apply Acc_intro. fo. Qed.
 
+  #[warnings="-notation-overridden"]
   Import SetUtil.
 
   Inductive acc : F -> set nat :=
@@ -380,7 +381,9 @@ End CC_SystemT.
 (****************************************************************************)
 (** ** Termination proof of System T. *)
 
-(*VERY SLOW*)Module Export SN := SN_rewrite CC_SystemT RS_SystemT DLQO_SystemT.
+(*VERY SLOW*)
+#[warnings="-notation-incompatible-prefix"]
+Module Export SN := SN_rewrite CC_SystemT RS_SystemT DLQO_SystemT.
 
 From CoLoR Require Import Lexico.
 

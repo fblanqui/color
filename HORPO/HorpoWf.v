@@ -14,10 +14,11 @@ From CoLoR Require Import RelExtras ListExtras Horpo Computability PairLex
   HorpoComp LogicUtil.
 From CoLoR Require SN.
 
-Module HorpoWf (S : TermsSig.Signature) 
-               (Prec : Horpo.Precedence with Module S := S).
+Module HorpoWf (Sig : TermsSig.Signature)
+               (Prec : Horpo.Precedence with Module S := Sig).
 
-  Module Export HC := HorpoComp.HorpoComp S Prec.
+  #[warnings="-notation-overridden"]
+  Module Export HC := HorpoComp.HorpoComp Sig Prec.
 
   Lemma acc_mul_acc_wfmul_aux : forall (M: Multiset), 
     Acc horpo_mul_lt M ->

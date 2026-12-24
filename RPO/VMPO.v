@@ -13,9 +13,12 @@ From Stdlib Require Import Relations.
 
 Module MPO (PT : VPrecedenceType).
 
+  #[warnings="-notation-overridden"]
   Module Export P := VPrecedence PT.
+  #[warnings="-notation-overridden"]
   Module Export S := Status PT.
 
+  #[warnings="-register-all"]
   Inductive lt_mpo : relation term :=
     | mpo1 : forall f g ss ts, g <F f -> 
         (forall t, In t ts -> lt_mpo t (Fun f ss)) -> 
@@ -38,6 +41,7 @@ From CoLoR Require Import VRPO_Type.
 Module MPO_Model (PT : VPrecedenceType) <: RPO_Model with Module P := PT.
     
   Module P := PT.
+  #[warnings="-notation-overridden"]
   Module Export MPO := MPO PT.
 
   Definition tau := mytau.

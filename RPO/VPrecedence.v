@@ -77,7 +77,9 @@ Module VPrecedence (P : VPrecedenceType).
   Definition ltF := ltA Sig leF.
   Definition eqF := eqA Sig leF.
 
+  #[warnings="-notation-overridden"]
   Infix "=F=" := eqF (at level 50).
+  #[warnings="-notation-overridden"]
   Infix "<F" := ltF (at level 50).
   Infix "<=F" := leF (at level 50).
 

@@ -3294,6 +3294,7 @@ Lemma remove_equiv_eval_is_sound :
       | Not_found => forall t', In t' l -> p t t' = Some false
       | Not_finished => exists t', In t' l /\ p t t' = None
       end.
+Proof.
 intros p t l; 
 functional induction (remove_equiv_eval p t l) as 
   [ 
@@ -3396,6 +3397,7 @@ Qed.
 
 Lemma equiv_eval_is_sound_weak :
   forall rpo_infos n t1 t2, equiv_eval rpo_infos n t1 t2 = Some true -> equiv t1 t2.
+Proof.
 intros rpo_infos n; induction n as [ | n].
 (* n = 0 *)
 intros; discriminate.
@@ -6100,6 +6102,7 @@ Lemma rpo_eval_is_complete :
         | Some Uncomparable => ~equiv t1 t2 /\ ~ rpo rpo_infos.(bb) t1 t2 /\ ~rpo rpo_infos.(bb) t2 t1
         | None => False
         end.
+Proof.
 intros rpo_infos n t1 t2 St;
 generalize (rpo_eval_is_sound_weak rpo_infos n t1 t2)
 (@rpo_eval_is_complete_equivalent rpo_infos n t1 t2 St)

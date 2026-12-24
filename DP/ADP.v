@@ -41,7 +41,7 @@ Lemma mkdp_app : forall l1 l2, mkdp (l1 ++ l2) = mkdp l1 ++ mkdp l2.
 
 Proof.
 induction l1; simpl; intros. refl. destruct a as [l r].
-rewrite app_ass, IHl1. refl.
+rewrite <- app_assoc, IHl1. refl.
 Qed.
 
 Lemma mkdp_elim : forall l t S, In (mkRule l t) (mkdp S) -> exists r,
@@ -310,6 +310,7 @@ Arguments dp_elim_vars [Sig] _ _ [l t] _.
 (***********************************************************************)
 (** tactics *)
 
+#[warnings="-notation-overridden"]
 From CoLoR Require Import AVariables.
 
 Ltac chain := no_relative_rules; apply WF_chain;

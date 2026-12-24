@@ -16,6 +16,7 @@ From Stdlib Require Import Arith Lia.
 
 Module TermsSubst (Sig : TermsSig.Signature).
 
+  #[warnings="-notation-overridden"]
   Module Export TC := TermsConv.TermsConv Sig.
 
   Notation "{x/ N }" := (Some N::nil).
@@ -25,10 +26,12 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Notation "G |-> x / T" := (varSubstTo G x T) (at level 50, x at level 0).
 
   Definition varIsSubst (G: Subst) x : Type := {T: Term | G |-> x/T}.
+  #[warnings="-postfix-notation-not-level-1"]
   Notation "G |-> x /*" := (varIsSubst G x) (at level 50, x at level 0).
 
   Definition varIsNotSubst (G: Subst) x : Prop :=
     nth_error G x = None \/ nth_error G x = Some None.
+  #[warnings="-postfix-notation-not-level-1"]
   Notation "G |-> x /-" := (varIsNotSubst G x) (at level 50, x at level 0).
  
   Definition isEmptySubst G : Prop := forall x, G |-> x/- .

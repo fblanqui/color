@@ -198,6 +198,7 @@ Qed.
 
 Lemma flat_map_app : 
 	forall A B (f : A -> list B) (l1 l2 : list A), flat_map f (l1 ++ l2) = (flat_map f l1) ++ (flat_map f l2).
+Proof.
 intros A B f; fix flat_map_app 1.
 intros l1; case l1; clear l1.
 intros l2; apply eq_refl.
@@ -1550,6 +1551,7 @@ apply IHn; trivial.
 Defined.
 
 Definition dep_fun_tail : forall (a : A) (l : list A) (f : forall t, In t (a :: l) -> list A), dep_fun. 
+Proof.
 intros a l f.
 assert (f' : forall t, In t l -> list A).
 intros t t_in_l; exact (f t (or_intror _ t_in_l)).

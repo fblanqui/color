@@ -15,6 +15,7 @@ Set Implicit Arguments.
 Module Make (XSet : FSetInterface.S)
        (XMap : FMapInterface.S with Module E := XSet.E).
 
+  #[warnings="-notation-overridden"]
   Module Export S := FSetUtil.Make XSet.
   Module Export M := FMapUtil.Make XMap.
 

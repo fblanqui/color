@@ -9,6 +9,7 @@ violation of variable condition
 
 Set Implicit Arguments.
 
+#[warnings="-notation-overridden"]
 From CoLoR Require Import LogicUtil ATrs AVariables BoolUtil EqUtil ListUtil RelUtil
   NatUtil APosition.
 
@@ -16,7 +17,7 @@ Section S.
 
   Variable Sig : Signature.
 
-  Notation rules := (rules Sig).
+  Abbreviation rules := (rules Sig).
 
   Lemma var_cond_mod : forall E R : rules,
     ~rules_preserve_vars R -> EIS (red_mod E R).

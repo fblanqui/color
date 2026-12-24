@@ -14,6 +14,8 @@ From CoLoR Require Import RelExtras ListExtras RelUtil Terms MultisetOrder
      PairLex MultisetList MultisetTheory AccUtil LogicUtil.
 From Stdlib Require Import Morphisms Basics.
 
+Create HintDb horpo.
+
 Module Type Precedence.
 
   Declare Module S : TermsSig.Signature.
@@ -27,9 +29,11 @@ End Precedence.
 Module Horpo (S : TermsSig.Signature)
              (Prec : Precedence with Module S := S).
 
+  #[warnings="-notation-overridden"]
   Module Export T := Terms.Terms S.
 
   Module MSetCore := MultisetList.MultisetList TermsEqset_dec.
+  #[warnings="-notation-incompatible-prefix"]
   Module Export MSet := MultisetTheory.Multiset MSetCore.
 
   Module Export MSetOrd := MultisetOrder.MultisetOrder MSetCore.

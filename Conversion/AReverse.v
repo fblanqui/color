@@ -206,6 +206,7 @@ End S.
 (***********************************************************************)
 (** tactics for Rainbow *)
 
+#[warnings="-notation-overridden"]
 From CoLoR Require Import AVariables.
 
 Ltac rev_tac_cond Fs_ok :=

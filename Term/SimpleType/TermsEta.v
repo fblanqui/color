@@ -15,6 +15,7 @@ From CoLoR Require TermsBeta.
 
 Module TermsEta (Sig : TermsSig.Signature).
 
+  #[warnings="-notation-overridden"]
   Module Export TB := TermsBeta.TermsBeta Sig.
 
   Definition Eta_preterm Pt A := \A => prelift Pt 1 @@ %0.

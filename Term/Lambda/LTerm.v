@@ -491,6 +491,7 @@ Module Type Var.
 
   (** Module providing finite sets of variables. *)
 
+  #[warnings="-notation-overridden"]
   Declare Module Export XSet : FSetInterface.S with Module E := XOrd.
 
   #[global] Declare Instance eq_rel : @RelationClasses.RewriteRelation t Equal.
@@ -541,6 +542,7 @@ Module NatVar <: Var.
     intro h. apply max_elt_3 in h. fo.
   Qed.
 
+  #[warnings="-notation-overridden"]
   Module Export XSetUtil := FSetUtil.Make XSet.
 
   Global Instance var_notin_e : Proper (Equal ==> Logic.eq) var_notin.
@@ -568,6 +570,7 @@ Module Type L_Struct.
 
   (** We assume given a [Var] structure. *)
 
+  #[warnings="-notation-overridden"]
   Declare Module Export V : Var.
 
   (** Notations. *)
@@ -600,6 +603,7 @@ End L_Struct.
 (****************************************************************************)
 (** * Properties of terms. *)
 
+#[warnings="-notation-overridden"]
 Module Make (Export L : L_Struct).
 
   (** Properties of finite set of variables. *)
