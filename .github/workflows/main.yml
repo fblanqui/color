@@ -11,6 +11,7 @@ on:
       - 'Makefile'
       - 'opam'
   push:
+    branches: [master]
     paths:
       - '.github/workflows/main.yml'
       - '**.v'
