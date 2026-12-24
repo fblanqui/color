@@ -37,7 +37,7 @@ Module TermsSubstConv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma conv_subst_udecl G G' Q x y :
-    G ~~(Q) G' -> Q.(envSub) x y -> G |-> x/- -> G' |-> y/- .
+    G ~~(Q) G' -> Q.(envSub) x y -> G |->! x -> G' |->! y.
 
   Proof.
     intros.
@@ -102,7 +102,7 @@ Module TermsSubstConv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma uneffective_singleton_subst_conv M G T (MG: correct_subst M G) :
-    isSingletonSubst T G -> (activeEnv M |= 0 :!) -> terms_conv M (subst MG).
+    isSingletonSubst T G -> (activeEnv M |=! 0) -> terms_conv M (subst MG).
 
   Proof.
     intros. apply terms_conv_criterion_strong.

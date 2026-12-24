@@ -328,7 +328,7 @@ Module TermsActiveEnv (Sig : TermsSig.Signature).
     apply activeEnv_lift_aux.
   Qed.
 
-  Lemma activeEnv_lower_aux : forall M n (Menv: env M |= n :!),
+  Lemma activeEnv_lower_aux : forall M n (Menv: env M |=! n),
     activeEnv (proj1_sig (lower_aux M Menv)) = loweredEnv (activeEnv M) n.
 
   Proof.
@@ -487,7 +487,7 @@ Module TermsActiveEnv (Sig : TermsSig.Signature).
   Lemma envMinimal_abs : forall M N (Mabs: isAbs M),
     term (absBody Mabs) = term N ->
     tail (env (absBody Mabs)) = tail (env N) ->
-    (env N |= 0 :! \/ env N |= 0 := absType Mabs) ->
+    (env N |=! 0 \/ env N |= 0 := absType Mabs) ->
     envMinimal N -> envMinimal M.
 
   Proof.

@@ -647,7 +647,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
     initialSeg E k ++ finalSeg E (S k).
 
   Lemma loweredEnv_var_lowered : forall E x A k,
-    E |= k :! -> E |= x := A -> k <= x -> loweredEnv E k |= pred x := A.
+    E |=! k -> E |= x := A -> k <= x -> loweredEnv E k |= pred x := A.
 
   Proof.
     intros E x A k Ek0 Ex k_x.
@@ -675,7 +675,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
   Qed.
 
   Lemma loweredEnv_var_notLowered : forall E x A k,
-    E |= k :! -> E |= x := A -> k > x -> loweredEnv E k |= x := A.
+    E |=! k -> E |= x := A -> k > x -> loweredEnv E k |= x := A.
 
   Proof.
     intros E x A k Ek0 Ex kx.
@@ -688,7 +688,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
   Qed.
 
   Lemma var_loweredEnv_var_lowered : forall E x A k,
-    E |= k :! -> loweredEnv E k |= x := A -> k <= x -> E |= S x := A.
+    E |=! k -> loweredEnv E k |= x := A -> k <= x -> E |= S x := A.
 
   Proof.
     unfold VarD, loweredEnv.
@@ -714,7 +714,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
   Qed.
 
   Lemma var_loweredEnv_var_notLowered : forall E x A k,
-    E |= k :! -> loweredEnv E k |= x := A -> k > x -> E |= x := A.
+    E |=! k -> loweredEnv E k |= x := A -> k > x -> E |= x := A.
 
   Proof.
     unfold VarD, loweredEnv.
@@ -768,7 +768,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
     lia.
   Qed.
 
-  Definition lower_aux : forall (M: Term) (k: nat), env M |= k :! ->
+  Definition lower_aux : forall (M: Term) (k: nat), env M |=! k ->
     {N: Term | env N = loweredEnv (env M) k
                /\ term N = prelower_aux (term M) k /\ type N = type M }.
 
@@ -820,7 +820,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
     exists (buildT res); repeat split; try_solve.
   Defined.
 
-  Definition lower (M: Term) (ME: env M |= 0 :!) : Term :=
+  Definition lower (M: Term) (ME: env M |=! 0) : Term :=
     proj1_sig (lower_aux M ME).
 
   Lemma lower_env : forall M ME, env (lower M ME) = loweredEnv (env M) 0.
@@ -846,7 +846,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
 
   Global Hint Rewrite lower_env lower_term lower_type : terms.
 
-  Lemma prelift_prelower_aux : forall M i, env M |= i :! ->
+  Lemma prelift_prelower_aux : forall M i, env M |=! i ->
     prelift_aux 1 (prelower_aux (term M) i) i = (term M).
 
   Proof.
@@ -883,7 +883,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
   Qed.
 
   Lemma lower_absBody : forall E Pt A B (M: decl A E |- Pt := B) n
-    (Menv: E |= n :!) (M'env: decl A E |= S n :!)
+    (Menv: E |=! n) (M'env: decl A E |=! S n)
     (MLabs: isAbs (proj1_sig (lower_aux (buildT (TAbs M)) Menv))),
     absBody MLabs = proj1_sig (lower_aux (buildT M) M'env).
 
@@ -904,7 +904,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
     simpl; rewrite Qterm; rewrite Pterm; trivial.
   Qed.
 
-  Lemma lower_appBodyL : forall E PtL PtR A B n (Menv: E |= n :!)
+  Lemma lower_appBodyL : forall E PtL PtR A B n (Menv: E |=! n)
     (Ml: E |- PtL := A --> B) (Mr: E |- PtR := A)
     (MLapp: isApp (proj1_sig (lower_aux (buildT (TApp Ml Mr)) Menv))),
     appBodyL MLapp = proj1_sig (lower_aux (buildT Ml) Menv).
@@ -923,7 +923,7 @@ Module TermsLifting (Sig : TermsSig.Signature).
     rewrite PPt; trivial.
   Qed.
 
-  Lemma lower_appBodyR : forall E PtL PtR A B n (Menv: E |= n :!)
+  Lemma lower_appBodyR : forall E PtL PtR A B n (Menv: E |=! n)
     (Ml: E |- PtL := A --> B) (Mr: E |- PtR := A)
     (MLapp: isApp (proj1_sig (lower_aux (buildT (TApp Ml Mr)) Menv))),
     appBodyR MLapp = proj1_sig (lower_aux (buildT Mr) Menv).

@@ -25,18 +25,15 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Notation "G |-> x / T" := (varSubstTo G x T) (at level 50, x at level 0).
 
   Definition varIsSubst (G: Subst) x : Type := {T: Term | G |-> x/T}.
-  #[warnings="-postfix-notation-not-level-1"]
-  Notation "G |-> x /*" := (varIsSubst G x) (at level 50, x at level 0).
 
   Definition varIsNotSubst (G: Subst) x : Prop :=
     nth_error G x = None \/ nth_error G x = Some None.
-  #[warnings="-postfix-notation-not-level-1"]
-  Notation "G |-> x /-" := (varIsNotSubst G x) (at level 50, x at level 0).
+  Notation "G |->! x" := (varIsNotSubst G x) (at level 50, x at level 0).
  
-  Definition isEmptySubst G : Prop := forall x, G |-> x/- .
+  Definition isEmptySubst G : Prop := forall x, G |->! x.
 
   Definition isSingletonSubst M G : Prop :=
-    G |-> 0 / M /\ forall i, G |-> (S i)/- .
+    G |-> 0 / M /\ forall i, G |->! (S i).
 
   Lemma singletonSubst_cond M : isSingletonSubst M {x/M}.
 
@@ -44,7 +41,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
 
   #[global] Hint Unfold varSubstTo varIsSubst varIsNotSubst : terms.
 
-  Lemma varSubst_dec G x : {T: Term | G |-> x/T} + { G |-> x/- }.
+  Lemma varSubst_dec G x : {T: Term | G |-> x/T} + { G |->! x }.
 
   Proof.
     destruct (nth_error_In G x) as [[T Gx] | Gnx].
@@ -54,7 +51,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     right; auto with terms.
   Qed.
 
-  Lemma var_notSubst_lift G x i : G |-> x/- -> (lift_subst G i) |-> x/-.
+  Lemma var_notSubst_lift G x i : G |->! x -> (lift_subst G i) |->! x.
 
   Proof.
     destruct 1.
@@ -62,7 +59,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     right; apply (nth_lift_subst_sn G i x H).
   Qed.
 
-  Lemma var_notSubst_lift_rev G x i : (lift_subst G i) |-> x/- -> G |-> x/- .
+  Lemma var_notSubst_lift_rev G x i : (lift_subst G i) |->! x -> G |->! x.
 
   Proof.
     intros Gxn. destruct Gxn.
@@ -84,11 +81,11 @@ Module TermsSubst (Sig : TermsSig.Signature).
     exists W; split; try_solve.
   Qed.
 
-  Lemma var_notSubst_cons G x : G |-> x/- -> (None::G) |-> (S x)/- .
+  Lemma var_notSubst_cons G x : G |->! x -> (None::G) |->! (S x).
 
   Proof. destruct 1. constructor; trivial. constructor 2; trivial. Qed.
 
-  Lemma var_cons_notSubst G x : (None::G) |-> (S x)/- -> G |-> x/- .
+  Lemma var_cons_notSubst G x : (None::G) |->! (S x) -> G |->! x.
 
   Proof. destruct 1. constructor; trivial. constructor 2; trivial. Qed.
 
@@ -184,7 +181,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     apply env_comp_sym; trivial.
   Qed.
 
-  Lemma subst_dom_varNotSubst : forall G x, G |-> x/- -> subst_dom G |= x :!.
+  Lemma subst_dom_varNotSubst : forall G x, G |->! x -> subst_dom G |=! x.
 
   Proof.
     induction G.
@@ -200,7 +197,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Qed.
 
   Lemma subst_dom_varNotSubst_rev :
-    forall G x, subst_dom G |= x :! -> G |-> x/- .
+    forall G x, subst_dom G |=! x -> G |->! x.
 
   Proof.
     induction G.
@@ -385,7 +382,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     left; apply subst_nil_empty.
     destruct a.
     right; unfold isEmptySubst; intro f.
-    absurd ((Some t::G) |-> 0/-); auto.
+    absurd ((Some t::G) |->! 0); auto.
     compute; intro f'; destruct f'; discr.
     destruct IHG.
     left; apply subst_cons_empty; trivial.
@@ -428,7 +425,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     simpl; intro; apply emptyEnv_empty.
     intro aG_empty.
     destruct a.
-    absurd ((Some t :: G) |-> 0 /- ); trivial.
+    absurd ((Some t :: G) |->! 0); trivial.
     intro w; destruct w; try_solve.
     intro p; destruct p.
     right; try_solve.
@@ -471,7 +468,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Proof. induction i. simpl; constructor. trivial. Qed.
 
   Lemma subst_dom_singleton_after_none_nodecl : forall i j T, i <> j ->
-    subst_dom (copy i None ++ {x/T}) |= j :! .
+    subst_dom (copy i None ++ {x/T}) |=! j.
 
   Proof.
     induction i; intros.
@@ -491,7 +488,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     induction G; auto.
     intro aG_empty.
     destruct a.
-    absurd ((Some t::G) |-> 0/-); auto.
+    absurd ((Some t::G) |->! 0); auto.
     compute; intro f; destruct f; discr.
     unfold subst_ran; simpl.
     apply IHG.
@@ -536,7 +533,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Global Hint Rewrite subst_ran_empty subst_ran_lifted_empty subst_ran_lifted_ne 
     using solve [auto with terms] : terms.
 
-  Lemma subst_ran_lifted_noDecl G : subst_ran (lift_subst G 1) |= 0 :! .
+  Lemma subst_ran_lifted_noDecl G : subst_ran (lift_subst G 1) |=! 0.
 
   Proof.
     destruct (subst_empty_dec G).
@@ -602,7 +599,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Qed.
 
   Lemma subst_type_comp M G x T :
-    correct_subst M G -> G |-> x/T -> env M |= x := type T \/ env M |= x :!.
+    correct_subst M G -> G |-> x/T -> env M |= x := type T \/ env M |=! x.
 
   Proof.
     intros MG Gx.
@@ -728,7 +725,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Qed.
 
   Lemma presubst_beyond_aux : forall Pt i j k G,
-      j + k >= length G -> (forall p, p < k -> G |-> p/-) ->
+      j + k >= length G -> (forall p, p < k -> G |->! p) ->
       presubst_aux (prelift_aux j Pt k) i G = prelift_aux j Pt k.
 
   Proof.
@@ -2010,7 +2007,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
 
   Lemma singleton_subst_activeEnv_noSubst_aux : forall M T i
     (MG: correct_subst M (copy i None ++ Some T :: nil)),  
-    activeEnv M |= i :! -> activeEnv M = activeEnv (subst MG).
+    activeEnv M |=! i -> activeEnv M = activeEnv (subst MG).
 
   Proof.
     destruct M as [E Pt T M]; induction M; intros.
@@ -2077,7 +2074,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Qed.
 
   Lemma singleton_subst_activeEnv_noSubst M G T (MG: correct_subst M G) :  
-    activeEnv M |= 0 :! -> isSingletonSubst T G ->
+    activeEnv M |=! 0 -> isSingletonSubst T G ->
     activeEnv M = activeEnv (subst MG).
 
   Proof.
@@ -2090,7 +2087,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
 
   Lemma singleton_subst_term_noSubst_aux :
     forall M T i (MG: correct_subst M (copy i None ++ {x/T})),
-      activeEnv M |= i :! -> term M = term (subst MG).
+      activeEnv M |=! i -> term M = term (subst MG).
 
   Proof.
     destruct M as [E Pt T M]; induction M; intros;
@@ -2143,7 +2140,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
   Qed.
 
   Lemma singleton_subst_term_noSubst : forall M G T (MG: correct_subst M G),
-    isSingletonSubst T G -> activeEnv M |= 0 :! -> term M = term (subst MG).
+    isSingletonSubst T G -> activeEnv M |=! 0 -> term M = term (subst MG).
 
   Proof.
     intros.
@@ -2157,7 +2154,7 @@ Module TermsSubst (Sig : TermsSig.Signature).
     (forall j, j <> i -> env_comp_on E Er j) ->
     (forall j A, j <> i -> (El |= j := A <-> El' |= j := A)) ->
     (forall j A, j <> i -> (Er |= j := A <-> Er' |= j := A)) ->
-    El' [<->] Er' -> El |= i :! -> Er |= i :! -> 
+    El' [<->] Er' -> El |=! i -> Er |=! i -> 
     El [+] E [+] Er
        [=] (initialSeg (El' [+] Er') i ++ None :: finalSeg (El' [+] Er') (S i))
            [+] E.

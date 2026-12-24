@@ -17,7 +17,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
 
   Module Export TL := TermsLifting.TermsLifting Sig.
 
-  Definition emptyEnv E := forall p, E |= p :! .
+  Definition emptyEnv E := forall p, E |=! p.
 
   Lemma varD_tail : forall E A i, E |= S i := A -> tail E |= i := A.
 
@@ -27,23 +27,23 @@ Module TermsEnv (Sig : TermsSig.Signature).
 
   Proof. intros; destruct E; trivial. destruct i; trivial. Qed.
 
-  Lemma varUD_tail : forall E i, E |= S i :! -> tail E |= i :! .
+  Lemma varUD_tail : forall E i, E |=! S i -> tail E |=! i.
 
   Proof. intros; destruct E; trivial. inversion H; destruct i; trivial. Qed.
 
-  Lemma varUD_tail_rev : forall E i, tail E |= i :! -> E |= S i :! .
+  Lemma varUD_tail_rev : forall E i, tail E |=! i -> E |=! S i.
 
   Proof. intros; destruct E; trivial. destruct i; trivial. Qed.
 
-  Lemma varD_UD_absurd : forall E p A, E |= p := A -> E |= p :! -> False.
+  Lemma varD_UD_absurd : forall E p A, E |= p := A -> E |=! p -> False.
 
   Proof. intros E p A EpA Ep. destruct Ep; unfold VarD in *; try_solve. Qed.
 
   Definition equiv E x E' x' :=
-    (forall A, E |= x := A <-> E' |= x' := A) /\ (E |= x :! <-> E' |= x' :!).
+    (forall A, E |= x := A <-> E' |= x' := A) /\ (E |=! x <-> E' |=! x').
 
   Lemma split_beyond : forall E k n p, p < k -> length E <= p ->
-    (initialSeg E k ++ copy n None ++ finalSeg E k) |= p :! .
+    (initialSeg E k ++ copy n None ++ finalSeg E k) |=! p.
 
   Proof.
     intros; unfold VarUD.
@@ -80,8 +80,8 @@ Module TermsEnv (Sig : TermsSig.Signature).
     intros. apply (proj1 (proj1 (equiv_copy_split_l E n H) A)); trivial.
   Qed.
 
-  Lemma copy_split_l_varUD : forall E k p n, p < k -> E |= p :! ->
-    (initialSeg E k ++ copy n None ++ finalSeg E k) |= p :! .
+  Lemma copy_split_l_varUD : forall E k p n, p < k -> E |=! p ->
+    (initialSeg E k ++ copy n None ++ finalSeg E k) |=! p.
 
   Proof.
     intros. apply (proj1 (proj2 (equiv_copy_split_l E n H))); trivial.
@@ -95,7 +95,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma copy_split_l_rev_varUD : forall E k p n, p < k ->
-    (initialSeg E k ++ copy n None ++ finalSeg E k) |= p :! -> E |= p :! .
+    (initialSeg E k ++ copy n None ++ finalSeg E k) |=! p -> E |=! p.
 
   Proof.
     intros. apply (proj2 (proj2 (equiv_copy_split_l E n H))); trivial.
@@ -131,7 +131,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma copy_split_r_varUD : forall E k n p p', p >= k -> p' = p + n ->
-    E |= p :! -> (initialSeg E k ++ copy n None ++ finalSeg E k) |= p' :! .
+    E |=! p -> (initialSeg E k ++ copy n None ++ finalSeg E k) |=! p'.
 
   Proof.
     intros. apply (proj1 (proj2 (equiv_copy_split_r E n H H0))); trivial.
@@ -145,7 +145,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma copy_split_r_rev_varUD : forall E k n p p', p >= k -> p' = p + n ->
-    (initialSeg E k ++ copy n None ++ finalSeg E k) |= p' :! -> E |= p :! .
+    (initialSeg E k ++ copy n None ++ finalSeg E k) |=! p' -> E |=! p.
 
   Proof.
     intros. apply (proj2 (proj2 (equiv_copy_split_r E n H H0))); trivial.
@@ -175,8 +175,8 @@ Module TermsEnv (Sig : TermsSig.Signature).
 
   Proof. intros. apply (proj1 (proj1 (equiv_hole_l E H) A)); trivial. Qed.
 
-  Lemma hole_l_varUD : forall E k p, p < k -> E |= p :! ->
-    (initialSeg E k ++ finalSeg E (S k)) |= p :! .
+  Lemma hole_l_varUD : forall E k p, p < k -> E |=! p ->
+    (initialSeg E k ++ finalSeg E (S k)) |=! p.
 
   Proof. intros. apply (proj1 (proj2 (equiv_hole_l E H))); trivial. Qed.
 
@@ -186,7 +186,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Proof. intros. apply (proj2 (proj1 (equiv_hole_l E H) A)); trivial. Qed.
 
   Lemma hole_l_rev_varUD : forall E k p, p < k ->
-    (initialSeg E k ++ finalSeg E (S k)) |= p :! -> E |= p :! .
+    (initialSeg E k ++ finalSeg E (S k)) |=! p -> E |=! p.
 
   Proof. intros. apply (proj2 (proj2 (equiv_hole_l E H))); trivial. Qed.
 
@@ -217,8 +217,8 @@ Module TermsEnv (Sig : TermsSig.Signature).
 
   Proof. intros. apply (proj1 (proj1 (equiv_hole_r E H H0) A)); trivial. Qed.
 
-  Lemma hole_r_varUD : forall E k p p', p > k -> p = S p' -> E |= p :! ->
-    (initialSeg E k ++ finalSeg E (S k)) |= p' :! .
+  Lemma hole_r_varUD : forall E k p p', p > k -> p = S p' -> E |=! p ->
+    (initialSeg E k ++ finalSeg E (S k)) |=! p'.
 
   Proof. intros. apply (proj1 (proj2 (equiv_hole_r E H H0))); trivial. Qed.
 
@@ -228,7 +228,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Proof. intros. apply (proj2 (proj1 (equiv_hole_r E H H0) A)); trivial. Qed.
 
   Lemma hole_r_rev_varUD : forall E k p p', p > k -> p = S p' ->
-    (initialSeg E k ++ finalSeg E (S k)) |= p' :! -> E |= p :! .
+    (initialSeg E k ++ finalSeg E (S k)) |=! p' -> E |=! p.
 
   Proof. intros. apply (proj2 (proj2 (equiv_hole_r E H H0))); trivial. Qed.
 
@@ -361,7 +361,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma env_sum_ln_rn : forall E1 E2 x,
-    E1 |= x :! -> E2 |= x :! -> E1 [+] E2 |= x :!.
+    E1 |=! x -> E2 |=! x -> E1 [+] E2 |=! x.
 
   Proof.
     induction E1; destruct E2 as [|a' E2]; trivial.
@@ -371,7 +371,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
       simpl in *; apply IHE1; trivial.
   Qed.
 
-  Lemma env_sumn_ln : forall x E1 E2, E1 [+] E2 |= x :! -> E1 |= x :! .
+  Lemma env_sumn_ln : forall x E1 E2, E1 [+] E2 |=! x -> E1 |=! x.
 
   Proof.
     induction x.
@@ -381,7 +381,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
       revert IHx; unfold VarUD; simpl; intro IHx; gen (IHx E1 E2); tauto.
   Qed.
 
-  Lemma env_sumn_rn : forall x E1 E2, E1 [+] E2 |= x :! -> E2 |= x :! .
+  Lemma env_sumn_rn : forall x E1 E2, E1 [+] E2 |=! x -> E2 |=! x.
 
   Proof.
     induction x.
@@ -414,7 +414,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma env_sum_ly_rn : forall E1 E2 x A,
-    E1 |= x := A -> E2 |= x :! -> E1 [+] E2 |= x := A.
+    E1 |= x := A -> E2 |=! x -> E1 [+] E2 |= x := A.
 
   Proof.
     induction E1; destruct E2 as [|a' E2]; trivial.
@@ -491,7 +491,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
       solve [congruence | discr | apply E_comp with x; trivial].
   Qed.
 
-  Lemma env_comp_single : forall A x E, (E |= x :! \/ E |= x := A) ->
+  Lemma env_comp_single : forall A x E, (E |=! x \/ E |= x := A) ->
     (copy x None ++ A [#] EmptyEnv) [<->] E.
 
   Proof.
@@ -616,7 +616,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
     ].
   Qed.
 
-  Lemma env_sub_ln : forall E E' x, E |= x :! -> E [-] E'  |= x :!.
+  Lemma env_sub_ln : forall E E' x, E |=! x -> E [-] E'  |=! x.
 
   Proof.
     induction E; destruct E' as [|a' E']; intros; trivial.
@@ -627,7 +627,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
 	    | unfold VarUD; destruct (IHE E' x); auto ].
   Qed.
 
-  Lemma env_sub_ry : forall E E' x A, E' |= x := A -> E [-] E' |= x :!.
+  Lemma env_sub_ry : forall E E' x A, E' |= x := A -> E [-] E' |=! x.
 
   Proof.
     induction E; destruct E' as [|a' E']; intros; 
@@ -642,7 +642,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma env_sub_ly_rn : forall E E' x A,
-    E |= x := A -> E' |= x :! -> E [-] E' |= x := A.
+    E |= x := A -> E' |=! x -> E [-] E' |= x := A.
 
   Proof.
     induction E; destruct E' as [|a' E']; intros;
@@ -656,7 +656,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
       simpl; apply IHE; trivial.
   Qed.
 
-  Lemma env_sub_suby_rn : forall E E' x A, E [-] E' |= x := A -> E' |= x :! .
+  Lemma env_sub_suby_rn : forall E E' x A, E [-] E' |= x := A -> E' |=! x.
 
   Proof.
     intros E E' x A EE'x.
@@ -728,12 +728,12 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma env_sub_varDecl : forall E1 E2 p A,
-    E1 [-] E2 |= p := A -> E1 |= p := A /\ E2 |= p :!.
+    E1 [-] E2 |= p := A -> E1 |= p := A /\ E2 |=! p.
 
   Proof.
     intros E F p A EFp.
     destruct (isVarDecl_dec F p) as [[B Fp] | Fp].
-    assert (EFn: E [-] F |= p :!).
+    assert (EFn: E [-] F |=! p).
     apply env_sub_ry with B; trivial.
     unfold VarD in *.
     inversion EFn; congruence.
@@ -742,7 +742,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma env_sum_varDecl : forall E1 E2 p A, E1 [+] E2 |= p := A ->
-    {E1 |= p := A /\ E2 |= p :!} + {E2 |= p := A}.
+    {E1 |= p := A /\ E2 |=! p} + {E2 |= p := A}.
 
   Proof.
     intros E F p A EFp.
@@ -819,7 +819,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma env_sub_disjoint : forall E F,
-    (forall p, E |= p :! \/ F |= p :!) -> E [-] F = E.
+    (forall p, E |=! p \/ F |=! p) -> E [-] F = E.
 
   Proof.
     induction E; auto.
@@ -834,7 +834,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
     intro p; exact (H (S p)).
   Qed.
 
-  Lemma env_sum_sub : forall E1 E2 E3, (forall p, E2 |= p :! \/ E3 |= p :!) ->
+  Lemma env_sum_sub : forall E1 E2 E3, (forall p, E2 |=! p \/ E3 |=! p) ->
     E1 [+] E2 [-] E3 = E1 [-] E3 [+] E2.
 
   Proof.
@@ -1153,7 +1153,7 @@ Module TermsEnv (Sig : TermsSig.Signature).
   Qed.
 
   Lemma varUD_hole : forall E i,
-    (initialSeg E i ++ None :: finalSeg E (S i)) |= i :!.
+    (initialSeg E i ++ None :: finalSeg E (S i)) |=! i.
 
   Proof.
     intros.

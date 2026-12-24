@@ -92,8 +92,7 @@ Module TermsDef (Sig : Signature).
   Definition VarUD E x := nth_error E x = None \/ 
                           nth_error E x = Some None.
   Notation "E |= x := A" := (VarD E x A) (at level 60).
-  #[warnings="-postfix-notation-not-level-1"]
-  Notation "E |= x :!" := (VarUD E x) (at level 60).
+  Notation "E |=! x" := (VarUD E x) (at level 60).
 
    (* 'decl A E' returns environment E with new declaration for A *)
   Definition decl A E := Some A::E.
